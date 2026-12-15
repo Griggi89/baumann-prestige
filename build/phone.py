@@ -163,7 +163,7 @@ def apply(t, logic, DATA, GEO, log):
         '<p class="mw-sub" style="margin: 0; font-size: 20px; line-height: 1.4; color: #FFFFFF">Your buyer\'s agent for homes above $3 million {{ r.inPlace }}<span class="mw-ph">: found first, checked properly, bought at the right price</span>.</p>', 'subhead: short on phones')
     one('<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; color: #B5BCC1">', '<ul class="mw-ticks" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; color: #B5BCC1">', 'ticks named')
     one('<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center">\n<a href="#off-market-form"', '<div class="mw-cta" style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center">\n<a href="#off-market-form"', 'hero buttons named')
-    one('<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">\n<a href="https://maps.app.goo.gl/', '<div class="mw-rev" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">\n<a href="https://maps.app.goo.gl/', 'hero reviews line named')
+    assert t.count('<div class="mw-rev" ') == 1   # named in polish.py: "With Christian on your side" and the Google reviews line, which move as one on a phone
     one('<div style="flex: 3 1 340px; background: #152A3A; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 20px 24px 8px; display: flex; flex-direction: column">',
         '<div class="mw-hero-card" style="flex: 3 1 340px; background: #152A3A; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 20px 24px 8px; display: flex; flex-direction: column">', 'hero card named')
     one('<p style="position: absolute; right: 40px; bottom: 10px; margin: 0;', '<p class="mw-hero-credit" style="position: absolute; right: 40px; bottom: 10px; margin: 0;', 'photo credits named', 3)
@@ -255,6 +255,8 @@ def apply(t, logic, DATA, GEO, log):
         '.mw-cta{flex-direction:column;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important}',
         '.mw-cta a{justify-content:center}',
         '.mw-ticks{font-size:15px}',
+        '.mw-side{gap:14px!important}',
+        '.mw-side p+p{font-size:16px!important;line-height:1.45!important}',
         '.mw-hi{height:200px!important}',
         '.mw-hero-credit{margin:6px 20px 0!important}',
         '.mw-hero-card{margin:18px 20px 32px}',

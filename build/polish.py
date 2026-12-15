@@ -7,7 +7,7 @@ What it does, in the order of the brief:
    the hero has that one button (Chris, 17:30: a second one is redundant); the Google reviews badge becomes a quiet line; the page runs hero > numbers > price cuts > proof > where the stock sits >
    buying guide > Risk Check > what we do > private consult > four rules.
  2 hero: the method note moves from the markets bar into the data card; markets not yet covered read "Coming soon" and no longer look like buttons; new subhead.
- 3 numbers: one block of six cards (3 by 2), none repeating the hero card, no two leading with the same figure; Christian's photo beside "With Christian on your side".
+ 3 numbers: one block of six cards (3 by 2), none repeating the hero card, no two leading with the same figure; "With Christian on your side" with his photo sits in the hero, above the Google reviews line (Chris, 17:31).
  4 private consult: one real Google review and one labelled national figure instead of three; a privacy line instead of the tick box; phone marked optional; placeholders.
  5 where the stock sits: "$5m+" column; one price format in every list; the dot in the table marks the suburb selected on the map.
  6 Risk Check: one voice ("we"), who can ask, what is free (the consult) and what is not.
@@ -108,8 +108,16 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
     m = re.search(r'<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center">\n<a href="#off-market-form"[^\n]*>Request a private consult [^\n]*</a>\n(<a href="[^"]*" style="[^"]*">Book a 30-minute call</a>)\n</div>\n', t)
     assert m, 'service buttons'; t = t[:m.start()] + t[m.end():]; log.append('  1  buttons taken out of "what we do" (the form follows it)')
     # 17:30 Chris, screenshot of the two hero buttons: "that's redundant, only do the first (upper) one" -> the hero keeps "Request a private consult" alone (the review brief had asked for "Book a 30-minute call" beside it)
-    t = sub1(t, r'<a href="' + re.escape(REVIEWS) + r'" style="text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 44px; box-sizing: border-box; background: #152A3A;[^"]*"><span>Excellent \|\| 5\.0</span><svg role="img" aria-label="Five stars"[^\n]*</svg><span>120\+ reviews on Google</span></a>',
-              '<a href="%s" style="text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 44px; font-size: 14px; line-height: 1.4; color: #B5BCC1">%s<span style="%s">5.0 from 120+ reviews on Google</span></a>' % (REVIEWS, stars(82), ULINE.replace('0.4', '0.3')), 'hero: reviews as a quiet line')
+    # 17:31 Chris, screenshot of the "With Christian on your side" block: "Put that just above the google reviews on the desktop and mobile version" / "on mobile: where 30min call is cucrently"
+    # -> the block (his photo, the label and the line) moves from the foot of the numbers into the hero, between the button and the Google reviews line
+    wc = re.search(r'<div style="border-top: 1px solid rgba\(255,255,255,0\.2\); padding-top: 18px; display: flex; flex-direction: column; gap: 6px">(<p [^>]*>With Christian on your side</p><p [^\n]*Some homes never show up in these numbers[^\n]*</p>)</div>', t); assert wc, 'with Christian'
+    side = ('<div class="mw-side" style="display: flex; align-items: center; gap: 16px; max-width: 640px">'
+            '<img src="%s" alt="Christian Baumann" width="60" height="60" style="flex: 0 0 60px; width: 60px; height: 60px; border-radius: 50%%; object-fit: cover; object-position: 50%% 15%%">'
+            '<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">%s</div></div>') % (PHOTO, wc.group(1))
+    t = sub1(t, r'<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">\n<a href="' + re.escape(REVIEWS) + r'" style="text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 44px; box-sizing: border-box; background: #152A3A;[^"]*"><span>Excellent \|\| 5\.0</span><svg role="img" aria-label="Five stars"[^\n]*</svg><span>120\+ reviews on Google</span></a>',
+              '<div class="mw-rev" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">\n' + side + '\n'
+              + '<a href="%s" style="text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 44px; font-size: 14px; line-height: 1.4; color: #B5BCC1">%s<span style="%s">5.0 from 120+ reviews on Google</span></a>' % (REVIEWS, stars(82), ULINE.replace('0.4', '0.3')),
+              'hero: "With Christian on your side" above the reviews, reviews as a quiet line')
     t = sub1(t, r'(<a href=")#trends(" style="display: flex; align-items: baseline; gap: 20px;[^\n]*</a>\n)(</div>\n)',
              lambda mm: mm.group(1) + '#numbers' + mm.group(2) + '<p style="margin: 0; padding: 12px 0 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; line-height: 1.5; color: #B5BCC1">' + note + '</p>\n' + mm.group(3), 'hero card: method note inside it')
 
@@ -120,7 +128,6 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
 
     # numbers: six cards, 3 by 2, none repeating the hero card
     mv = S['moves']
-    wc = re.search(r'<div style="border-top: 1px solid rgba\(255,255,255,0\.2\); padding-top: 18px; display: flex; flex-direction: column; gap: 6px">(<p [^>]*>With Christian on your side</p><p [^\n]*Some homes never show up in these numbers[^\n]*</p>)</div>', mv); assert wc, 'with Christian'
     foot = re.search(r'<p style="margin: 0; max-width: 980px; font-size: 15px; line-height: 1\.6; color: #B5BCC1">(Where a guide is a range[^<]*)</p>', S['numbers']); assert foot, 'numbers small print'
     counted = re.search(r'<p style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1\.6; color: #9CA5AC">(Counted from the agents\' own listings[^<]*)</p>', S['numbers']); assert counted, 'numbers date line'
     def card(big, title, body, keep=False):   # the classes let phone.py turn the cards into compact tiles on a phone
@@ -142,12 +149,9 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
         '<p class="mw-ph" style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1.6; color: #B5BCC1">%s</p>' % counted.group(1),
         '</div>',
         '<div class="mw-grid3">', '\n'.join(cards), '</div>',
-        '<div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; display: flex; align-items: center; gap: 16px">'
-        '<img src="%s" alt="Christian Baumann" width="64" height="64" loading="lazy" style="flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%%; object-fit: cover; object-position: 50%% 15%%">'
-        '<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px">%s</div></div>' % (PHOTO, wc.group(1)),
         '<p style="margin: 0; max-width: 980px; font-size: 13px; line-height: 1.6; color: #B5BCC1">%s</p>' % foot.group(1),
         '</section>'])
-    log.append('  1  numbers: six cards in a 3 by 2 grid, photo beside "With Christian on your side"')
+    log.append('  1  numbers: six cards in a 3 by 2 grid')
 
     # price cuts: the two jump buttons and the trend cards leave; a line for markets with no cuts yet; the next step
     mv = sub1(mv, r'<div style="display: flex; flex-wrap: wrap; gap: 12px">\n<a href="#changes"[^\n]*</a>\n<a href="#trends"[^\n]*</a>\n</div>\n', '', 'price cuts: no jump buttons')
