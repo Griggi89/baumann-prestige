@@ -367,6 +367,9 @@ function start() {
     closeMenus(t);
     var a = t.closest('a[href^="#"]');
     if (a) { var id = a.getAttribute('href').slice(1); if (go(id, true)) { e.preventDefault(); try { history.replaceState(null, '', '#' + id); } catch (x) {} } return; }
+    var out = t.closest('a[href]'), u = null;   // listings, sources and the booking page open in a new tab, so the visitor keeps this page
+    try { if (out) u = new URL(out.getAttribute('href'), location.href); } catch (x) {}
+    if (u && /^https?:$/.test(u.protocol) && u.hostname !== location.hostname && !/(^|\.)baumannproperty\.com\.au$/.test(u.hostname)) { out.setAttribute('target', '_blank'); out.setAttribute('rel', 'noopener'); return; }
     var b = t.closest('form[data-mw-form] button');
     if (b) { e.preventDefault(); submit(b.closest('form'), b, vals.r.name); }
   });
