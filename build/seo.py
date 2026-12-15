@@ -313,6 +313,20 @@ def apply(t, logic, DATA, GEO, CFG, log):
     one('<a class="mw-site" href="https://www.baumannproperty.com.au/fees-faq">Fees &amp; FAQ</a>', '', 'no Fees & FAQ link: phone menu')
     sub(r'\s*<a href="https://www\.baumannproperty\.com\.au/fees-faq"[^>]*>Fees &amp; FAQ</a>', '', 'no Fees & FAQ link: footer')
     assert 'fees-faq' not in t and 'Fees &amp; FAQ' not in t and 'Fees & FAQ' not in t
+    # 18:56 Chris: "link private consult to this calendly link https://calendly.com/christian-baumannproperty/30min" /
+    # "all requests toward consult to this link please". 19:06 he chose to keep the form, as a call-back form.
+    CAL = 'https://calendly.com/christian-baumannproperty/30min'
+    assert CFG.get('chat') == CAL, CFG.get('chat')
+    one('<a href="#off-market-form" style="text-decoration: none; display: inline-flex;', '<a href="%s" style="text-decoration: none; display: inline-flex;' % CAL, 'consult buttons open Calendly: hero and middle', 2)
+    one('<a href="#off-market">Private consult</a>', '<a href="%s">Private consult</a>' % CAL, 'menu: Private consult opens Calendly')
+    cbtn = re.search(r'<a href="%s" style="[^"]*">Request a private consult <span [^\n]*</span></a>' % re.escape(CAL), t); assert cbtn, 'Calendly consult button'
+    one('<p style="margin: 0; color: #B5BCC1">Tell us where you are looking and what matters to you. Christian will call you for a free, private conversation, with no obligation.</p>\n</div>',
+        '<p style="margin: 0; color: #B5BCC1">Pick a time that suits you for a free, private 30-minute call with Christian, with no obligation.</p>\n<div class="mw-cta2">' + cbtn.group(0) + '</div>\n</div>',
+        'consult section: its button opens Calendly')
+    one('<a class="mw-next" href="%s">Prefer to pick a time? Book a 30-minute call&nbsp;<span aria-hidden="true">&rarr;</span></a>\n' % CAL, '', 'consult section: the small booking link became the button')
+    one('line-height: 1.2">What are you after?</h3>', 'line-height: 1.2">Prefer a call back?</h3>', 'call-back form: heading')
+    one('cursor: pointer">Request a private consult <span', 'cursor: pointer">Ask Christian to call me <span', 'call-back form: button')
+    assert t.count('>Request a private consult <span') == 3 and 'href="#off-market-form"' not in t and t.count(CAL) == 5, (t.count('>Request a private consult <span'), t.count(CAL))   # Calendly: header chat, hero, middle, menu, consult section
 
     css = '\n'.join([
         '.mw-sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}',
@@ -339,7 +353,8 @@ def apply(t, logic, DATA, GEO, CFG, log):
         '.mw-faq summary::after{content:"+";flex:0 0 auto;font-size:22px;line-height:1.2;color:#B5BCC1}',
         '.mw-faq details[open] summary::after{content:"\\2212"}',
         '.mw-faq p{margin:0;padding:0 0 18px;max-width:760px;color:#B5BCC1}',
-        '.mw-tabs>a{flex:0 0 auto;white-space:nowrap}'])
+        '.mw-tabs>a{flex:0 0 auto;white-space:nowrap}',
+        '@media (max-width:640px){.mw-cta2 a{display:flex!important;justify-content:center}}'])
     return t, logic, css
 
 # ---------------------------------------------------------------- the same copy for the page source
@@ -356,7 +371,7 @@ def static(k):
          '<h1 style="margin:0 0 16px;font:500 40px/1.08 \'Inter Tight\',\'Helvetica Neue\',Arial,sans-serif">%s</h1>' % _e(c['h1']),
          '<p style="margin:0 0 14px;font-size:19px;line-height:1.45">%s</p>' % _e(c['sub']),
          '<ul style="margin:0 0 20px;padding:0 0 0 20px;color:#B5BCC1">' + ''.join('<li><strong style="color:#FFFFFF;font-weight:500">%s</strong>%s</li>' % (_e(b), _e(x)) for b, x in c['ticks']) + '</ul>',
-         '<p style="%s"><a style="%s" href="mailto:christian@baumannproperty.com.au?subject=Private%%20consult">Request a private consult</a> || <a style="%s" href="%s">120+ Five-Star Google Reviews</a></p>' % (p, a, a, REVIEWS),
+         '<p style="%s"><a style="%s" href="https://calendly.com/christian-baumannproperty/30min">Request a private consult</a> || <a style="%s" href="%s">120+ Five-Star Google Reviews</a></p>' % (p, a, a, REVIEWS),
          '<h2 style="%s">How we protect you before you buy</h2>' % h2, '<p style="%s">%s</p>' % (p, _e(c['pIntro']))]
     for title, body in c['pCards']: B += ['<h3 style="%s">%s</h3>' % (h3, _e(title)), '<p style="%s">%s</p>' % (p, _e(body))]
     B += ['<p style="%s;font-size:13px">Sources: %s</p>' % (p, ' || '.join('<a style="%s" href="%s">%s</a>' % (a, SRC[s][1], _e(SRC[s][0])) for s in c['pSrc'])),
