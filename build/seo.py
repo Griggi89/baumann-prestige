@@ -307,6 +307,12 @@ def apply(t, logic, DATA, GEO, CFG, log):
     log.append(' %d  sections in the search order: %s' % (len(order), ' > '.join(order)))
     ids = set(re.findall(r'\bid="([\w-]+)"', t)); lost = sorted(set(re.findall(r'href="#([\w-]+)"', t)) - ids); assert not lost, lost
     assert t.count('<h1') == 1 and t.count('>Request a private consult <span') == 3   # one main heading; the call to action at the top, in the middle and on the form
+    # 18:55 Chris (screenshot of "Fees & FAQ" in the header): "Can you hide this on the prestige side?"
+    # -> the Prestige pages carry no Fees & FAQ link: header, phone menu and footer
+    sub(r'\s*<a class="mw-navl" href="https://www\.baumannproperty\.com\.au/fees-faq"[^>]*>Fees &amp; FAQ</a>', '', 'no Fees & FAQ link: header')
+    one('<a class="mw-site" href="https://www.baumannproperty.com.au/fees-faq">Fees &amp; FAQ</a>', '', 'no Fees & FAQ link: phone menu')
+    sub(r'\s*<a href="https://www\.baumannproperty\.com\.au/fees-faq"[^>]*>Fees &amp; FAQ</a>', '', 'no Fees & FAQ link: footer')
+    assert 'fees-faq' not in t and 'Fees &amp; FAQ' not in t and 'Fees & FAQ' not in t
 
     css = '\n'.join([
         '.mw-sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}',
