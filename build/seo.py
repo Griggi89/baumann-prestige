@@ -86,14 +86,14 @@ def north(place, places, titlecase):
     }
 COPY = {
     'byron': dict(north('Byron Bay', 'Byron Bay', True),
-                  title='Byron Bay Buyers Agent || $3m+ Homes || Baumann Prestige',
+                  title='Byron Bay Buyers Agent || Baumann Prestige',
                   description='Independent buyers agent for $3m+ homes in Byron Bay and the Northern Rivers. Fair value and risk checked before you buy. Request a private consult.'),
     'nr': dict(north('Northern Rivers', 'the Northern Rivers', True),
-               title='Northern Rivers Buyers Agent || $3m+ || Baumann Prestige',
+               title='Northern Rivers Buyers Agent || Baumann Prestige',
                description='Independent buyers agent for $3m+ homes in the Northern Rivers and Byron Bay. Fair value and risk checked before you buy. Request a private consult.'),
     'gc': {
         'kw': 'Gold Coast',
-        'title': 'Gold Coast Buyers Agent || $3m+ Homes || Baumann Prestige',
+        'title': 'Gold Coast Buyers Agent || Baumann Prestige',
         'description': 'Independent buyers agent for prestige and waterfront homes above $3m on the Gold Coast. We act only for the buyer. Request a private consult.',
         'h1': 'Independent Prestige Buyers Agent for the Gold Coast',
         'chip': 'Market Watch || the Gold Coast luxury market, tracked move by move',
