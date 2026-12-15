@@ -207,20 +207,30 @@ function start() {
   }
   var shown = null;
   function showTab() {   // narrow screens: the market tabs are one row that scrolls sideways, and the chosen market's tab is brought into view
-    var tabs = root.querySelector('.mw-tabs'), on = tabs && tabs.querySelector('button[aria-pressed="true"]');
+    var tabs = root.querySelector('.mw-tabs'), on = tabs && tabs.querySelector('a[aria-current="true"]');
     if (!on || tabs.scrollWidth <= tabs.clientWidth + 2) return;
     var a = on.getBoundingClientRect(), b = tabs.getBoundingClientRect();
     if (a.right > b.right - 16) tabs.scrollLeft += a.right - b.right + 20; else if (a.left < b.left + 16) tabs.scrollLeft -= b.left - a.left + 20;
   }
-  function render() { pending = false; vals = scope.v = comp.renderVals(); block.run(); sync(); if (vals.region !== shown) { shown = vals.region; showTab(); } }
+  var wide = window.matchMedia ? window.matchMedia('(min-width:641px)') : null;
+  function areasOpen() {   // "Areas we cover": open cards on a wide screen, a list that opens on a tap on a phone
+    var ds = root.querySelectorAll('details.mw-area');
+    for (var i = 0; i < ds.length; i++) if (!ds[i]._mwSet) { ds[i]._mwSet = true; ds[i].open = !wide || wide.matches; }
+  }
+  function render() {
+    pending = false; vals = scope.v = comp.renderVals();
+    for (var mk in vals.rb) vals.rb[mk].href = (CFG.paths || {})[mk] || '#top';   // each market tab is a real link to that market's own page
+    block.run(); sync(); areasOpen();
+    if (vals.region !== shown) { shown = vals.region; showTab(); }
+  }
   comp._u = function () { if (!pending) { pending = true; (window.requestAnimationFrame || setTimeout)(render); } };
   var setRegion = comp.mwRegion.bind(comp);
   comp.mwRegion = function (k) {
     setRegion(k);
-    try {
+    try {   // each market has its own address: the address bar and the tab title follow the market shown
       var P = CFG.paths || {}, here = location.pathname.replace(/\/+$/, ''), known = false;
-      for (var x in P) if (P[x] === here) known = true;
-      if (known && P[k] && P[k] !== here) history.replaceState(null, '', P[k] + location.search + location.hash);
+      for (var x in P) if (P[x].split('?')[0] === here) known = true;
+      if (known && P[k] && P[k] !== here + location.search) history.replaceState(null, '', P[k]);
       if (CFG.titles && CFG.titles[k]) document.title = CFG.titles[k];
     } catch (e) {}
   };
@@ -243,6 +253,8 @@ function start() {
   root.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
     closeMenus(t);
+    var mkt = t.closest('a[data-mw-market]');   // a market tab: switch in place on a plain click; a new tab or window gets the real page
+    if (mkt) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); comp.mwRegion(mkt.getAttribute('data-mw-market')); return; }
     var a = t.closest('a[href^="#"]');
     if (a) { var id = a.getAttribute('href').slice(1); if (go(id, true)) { e.preventDefault(); try { history.replaceState(null, '', '#' + id); } catch (x) {} } return; }
     var out = t.closest('a[href]'), u = null;   // listings, sources and the booking page open in a new tab, so the visitor keeps this page
@@ -253,7 +265,7 @@ function start() {
   });
   root.addEventListener('submit', function (e) { var f = e.target; if (f && f.getAttribute && f.getAttribute('data-mw-form')) { e.preventDefault(); submit(f, f.querySelector('button'), vals.r.name); } });
   root.addEventListener('change', function (e) { var t = e.target; if (t && t.tagName === 'SELECT' && t.closest('#off-market-form')) t._mwTouched = true; });
-  var fb = document.querySelectorAll('[data-mw-fallback]'); for (var i = 0; i < fb.length; i++) fb[i].style.display = 'none';
+  var fb = document.querySelectorAll('[data-mw-fallback]'); for (var i = 0; i < fb.length; i++) if (fb[i].parentNode) fb[i].parentNode.removeChild(fb[i]);   // the plain version in the page source gives way to the full page (one main heading at a time)
   if (location.hash.length > 1) setTimeout(function () { go(decodeURIComponent(location.hash.slice(1)), false); }, 60);
   window.BaumannMarketWatchReady = { asAt: CFG.asAt, market: comp.state.region };
 }

@@ -259,4 +259,6 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
            'input::placeholder{color:#8A949C;opacity:1}')
     import phone   # the phone layout review, on the finished template
     t, logic, css2 = phone.apply(t, logic, DATA, GEO, log)
-    return t, logic, css + '\n' + css2
+    import seo     # the search review, last
+    t, logic, css3 = seo.apply(t, logic, DATA, GEO, CFG, log)
+    return t, logic, css + '\n' + css2 + '\n' + css3
