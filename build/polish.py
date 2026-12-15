@@ -182,7 +182,14 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
     # buying guide
     gd = S['guide']
     gd = one(gd, '<form style="flex: 2 1 320px;', '<form data-mw-form="guide" style="flex: 2 1 320px;', 'guide form named')
-    gd = sub1(gd, r'(<sc-if value="\{\{ show\.gc \}\}" hint-placeholder-val="\{\{ false \}\}">\n<p [^\n]*Queensland Revenue Office[^\n]*</p>\n</sc-if>\n</div>\n)', lambda mm: mm.group(1) + nxt('#risk-check', 'Check a home I like') + '\n', 'buying guide: next step')
+    gd = sub1(gd, r'(<sc-if value="\{\{ show\.gc \}\}" hint-placeholder-val="\{\{ false \}\}">\n<p [^\n]*Queensland Revenue Office[^\n]*</p>\n</sc-if>\n</div>\n)',
+              lambda mm: mm.group(1) + nxt('#risk-check', 'Check a home I like').replace('<a class="mw-next"', '<a class="mw-next" style="margin-bottom: -11px"') + '\n', 'buying guide: next step')
+    # 16:47 Chris, screenshot of this section: "right segment looks bit offf, please align" -> the heading runs across the top; under it the four numbers and the form start on the same line and end level
+    gd = one(gd, 'display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-start">\n<div style="flex: 5 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">\n',
+             'display: flex; flex-wrap: wrap; gap: 28px 72px; align-items: stretch">\n@HEAD@<div style="flex: 5 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">\n', 'buying guide: columns end level')
+    hd = re.search(r'<div style="display: flex; flex-direction: column; gap: 16px">\n(<p [^\n]*>Buying guide \|\| \{\{ r\.name \}\}</p>\n<h2 [^\n]*</h2>\n<p [^\n]*</p>\n</div>\n)', gd); assert hd, 'guide heading'
+    gd = (gd[:hd.start()] + gd[hd.end():]).replace('@HEAD@', '<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 16px">\n' + hd.group(1)); log.append('  1  buying guide: heading across the top')
+    gd = one(gd, 'border-radius: 8px; padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 20px">\n<h3 ', 'border-radius: 8px; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px">\n<h3 ', 'buying guide: form a little tighter')
     S['guide'] = gd
 
     # Risk Check: one voice, who can ask, what is free (16:17 Chris: "anyone sending" || "there's nothing free" || "apart from the consult")
