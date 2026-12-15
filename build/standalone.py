@@ -64,6 +64,8 @@ t = resub(t, r'\n<p style="margin: 0; max-width: 980px; font-size: 13px; line-he
 # 15 Dec Chris: the suburb picker above the map, "not sure how helpful this is": it goes; a suburb is still chosen on the map or in the table
 t = resub(t, r'<div style="[^"]*">\n<label for="mw-area"[^\n]*</label>\n<select id="mw-area"[^\n]*</select>\n</div>\n', '', 1, 'map: no suburb picker')
 t = rep(t, 'Choose a suburb from the list or on the map for its numbers and its homes', 'Choose a suburb on the map or in the table for its numbers and its homes', 1, 'map note')
+# phones: the map is wider than the screen and scrolls sideways in its box; the box gets a name so the page can open it at the coast side (runtime.js, mapStart)
+t = rep(t, '<div style="overflow-x: auto">\n<div onPointerDown="{{ panStart }}"', '<div class="mw-mapscroll" style="overflow-x: auto">\n<div onPointerDown="{{ panStart }}"', 1, 'phone: map box named')
 # 15 Dec Chris: the row of in-page links "looks busy ... maybe in a sandwich menu": the row goes, its links move into a menu button in the header and in the sticky bar
 m = re.search(r'<div style="position: relative; border-bottom: 1px solid rgba\(255,255,255,0\.1\)">\n<div style="max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 14px">\n(.*?)</div>\n</div>\n', t, re.S)
 links = re.findall(r'<a href="(#[\w-]+)"[^>]*>([^<]+)</a>', m.group(1)); assert len(links) == 7, links

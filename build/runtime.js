@@ -218,6 +218,11 @@ function start() {
     } catch (e) {}
   };
   render();
+  function mapStart() {   // narrow screens: the map is wider than its box and scrolls sideways; it opens at the coast side, where the homes are
+    var ms = root.querySelector('.mw-mapscroll');
+    if (ms && !ms._mwSet && ms.scrollWidth > ms.clientWidth + 2) { ms.scrollLeft = ms.scrollWidth; ms._mwSet = true; }
+  }
+  mapStart(); window.addEventListener('resize', mapStart);
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go(id, smooth) { var t = id && root.getElementById(id); if (t) t.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'auto', block: 'start' }); return !!t; }
   function closeMenus(t) {   // the page menu shuts after a choice, on a click elsewhere and on Escape
