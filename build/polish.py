@@ -4,7 +4,7 @@ apply(t, logic, DATA, GEO, CFG, rep, resub, log) -> (t, logic, extra_css). DATA 
 
 What it does, in the order of the brief:
  1 calls to action: "Request a private consult" stays in the hero and on the form only; the bar under the hero is gone; each data section ends with its own next step;
-   the hero gets "Book a 30-minute call"; the Google reviews badge becomes a quiet line; the page runs hero > numbers > price cuts > proof > where the stock sits >
+   the hero has that one button (Chris, 17:30: a second one is redundant); the Google reviews badge becomes a quiet line; the page runs hero > numbers > price cuts > proof > where the stock sits >
    buying guide > Risk Check > what we do > private consult > four rules.
  2 hero: the method note moves from the markets bar into the data card; markets not yet covered read "Coming soon" and no longer look like buttons; new subhead.
  3 numbers: one block of six cards (3 by 2), none repeating the hero card, no two leading with the same figure; Christian's photo beside "With Christian on your side".
@@ -106,8 +106,8 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
     t = rep(t, ">Your buyer's agent {{ r.inPlace }} || Market Watch</p>", '>Market Watch || {{ r.name }}</p>', 1, 'hero label')
     t = rep(t, '>Let us find and negotiate your dream home.</p>', ">Your buyer's agent for homes above $3 million {{ r.inPlace }}: found first, checked properly, bought at the right price.</p>", 1, 'hero subhead')
     m = re.search(r'<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center">\n<a href="#off-market-form"[^\n]*>Request a private consult [^\n]*</a>\n(<a href="[^"]*" style="[^"]*">Book a 30-minute call</a>)\n</div>\n', t)
-    assert m, 'service buttons'; call_btn = m.group(1); t = t[:m.start()] + t[m.end():]; log.append('  1  buttons taken out of "what we do" (the form follows it)')
-    t = sub1(t, r'(<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center">\n<a href="#off-market-form"[^\n]*>Request a private consult [^\n]*</a>\n)(</div>\n)', lambda mm: mm.group(1) + call_btn + '\n' + mm.group(2), 'hero: second button')
+    assert m, 'service buttons'; t = t[:m.start()] + t[m.end():]; log.append('  1  buttons taken out of "what we do" (the form follows it)')
+    # 17:30 Chris, screenshot of the two hero buttons: "that's redundant, only do the first (upper) one" -> the hero keeps "Request a private consult" alone (the review brief had asked for "Book a 30-minute call" beside it)
     t = sub1(t, r'<a href="' + re.escape(REVIEWS) + r'" style="text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 44px; box-sizing: border-box; background: #152A3A;[^"]*"><span>Excellent \|\| 5\.0</span><svg role="img" aria-label="Five stars"[^\n]*</svg><span>120\+ reviews on Google</span></a>',
               '<a href="%s" style="text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 44px; font-size: 14px; line-height: 1.4; color: #B5BCC1">%s<span style="%s">5.0 from 120+ reviews on Google</span></a>' % (REVIEWS, stars(82), ULINE.replace('0.4', '0.3')), 'hero: reviews as a quiet line')
     t = sub1(t, r'(<a href=")#trends(" style="display: flex; align-items: baseline; gap: 20px;[^\n]*</a>\n)(</div>\n)',
