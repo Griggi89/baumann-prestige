@@ -55,6 +55,15 @@ t = rep(t, '>Tell us once what you want. We search for it, on the market and off
 t = rep(t, '> Contact me about off-market homes. I agree', '> Contact me to arrange a private consult. I agree', 1, 'consult form consent')
 t = rep(t, '>Request off-market support <span', '>Request a private consult <span', 1, 'consult form button')
 assert 'Submit your brief' not in t
+t = rep(t, '">Your brief</p><p style="margin: 0; color: #B5BCC1">Tell us how you want to live', '">Private consult</p><p style="margin: 0; color: #B5BCC1">Tell us how you want to live', 1, 'step 01: private consult')
+t = rep(t, 'in a Risk Check or a brief. They are never published', 'in a Risk Check or a private consult. They are never published', 1, 'risk note: private consult')
+assert not re.search(r'>[^<{]*\bbrief\b', t, re.I), 'the word "brief" is still in the page text'
+# 15 Dec Chris: "Delete this" (screenshot): the signature under "With Christian on your side" and the small print about homes that leave the search results
+t = resub(t, r'<div style="display: flex; flex-direction: column; gap: 2px"><p style="[^"]*">Christian Baumann</p><p style="[^"]*">Director, Baumann Prestige</p></div>\n', '', 1, 'numbers: no signature')
+t = resub(t, r'\n<p style="margin: 0; max-width: 980px; font-size: 13px; line-height: 1\.6; color: #9CA5AC">A home that leaves the search results has sold[^\n]*</p>', '', 1, 'numbers: no small print')
+# 15 Dec Chris: the suburb picker above the map, "not sure how helpful this is": it goes; a suburb is still chosen on the map or in the table
+t = resub(t, r'<div style="[^"]*">\n<label for="mw-area"[^\n]*</label>\n<select id="mw-area"[^\n]*</select>\n</div>\n', '', 1, 'map: no suburb picker')
+t = rep(t, 'Choose a suburb from the list or on the map for its numbers and its homes', 'Choose a suburb on the map or in the table for its numbers and its homes', 1, 'map note')
 # 15 Dec Chris: the row of in-page links "looks busy ... maybe in a sandwich menu": the row goes, its links move into a menu button in the header and in the sticky bar
 m = re.search(r'<div style="position: relative; border-bottom: 1px solid rgba\(255,255,255,0\.1\)">\n<div style="max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 14px">\n(.*?)</div>\n</div>\n', t, re.S)
 links = re.findall(r'<a href="(#[\w-]+)"[^>]*>([^<]+)</a>', m.group(1)); assert len(links) == 7, links
