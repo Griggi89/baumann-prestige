@@ -145,6 +145,39 @@ function fields(form) {
   }
   return out;
 }
+/* ---------- signals for the advertising and analytics tags the site carries (Meta pixel, Google tag, HubSpot) ----------
+   Added 15 December 2026 for re-targeting. No personal details are sent: only that a market was viewed, a consult was
+   clicked, a form was sent, a listing was opened. Each call is silent when its tag is not on the page. */
+var MK = { byron: 'Byron', nr: 'NorthernRivers', gc: 'GoldCoast', 'Byron Shire': 'Byron', 'Northern Rivers': 'NorthernRivers', 'Gold Coast': 'GoldCoast' };
+function signal(kind, d) {
+  d = d || {}; var m = MK[d.market] || '', ads = CFG.ads || {};
+  try {   // Meta holds this pixel in its restricted category, which drops extra details: the market goes in the event name
+    if (typeof window.fbq === 'function') {
+      if (kind === 'view') { window.fbq('trackCustom', 'PrestigeView'); if (m) window.fbq('trackCustom', 'PrestigeView' + m); }
+      else if (kind === 'consult') window.fbq('trackCustom', 'PrestigeConsultClick');
+      else if (kind === 'lead') { window.fbq('track', 'Lead'); window.fbq('trackCustom', d.form === 'risk' ? 'PrestigeRiskCheckRequest' : 'PrestigeCallbackRequest'); }
+      else if (kind === 'listing') window.fbq('trackCustom', 'PrestigeListingClick');
+      else if (kind === 'engaged') window.fbq('trackCustom', 'PrestigeEngaged');
+    }
+  } catch (e) {}
+  try {
+    if (typeof window.gtag === 'function') {
+      if (kind === 'lead') {
+        if (ads.googleLead) window.gtag('event', 'conversion', { send_to: ads.googleLead, value: 1.0, currency: 'AUD' });   // Google Ads: "Submit lead form"
+        window.gtag('event', 'generate_lead', { form_name: d.form || '', market: m });
+      } else {
+        var name = { view: 'prestige_view', consult: 'consult_click', listing: 'listing_click', engaged: 'prestige_engaged' }[kind];
+        if (name) window.gtag('event', name, { market: m });
+      }
+    }
+  } catch (e) {}
+}
+function pageView(k) {   // a market switch changes the address without loading a page, so the tags are told about the new one
+  try { var q = window._hsq = window._hsq || []; q.push(['setPath', location.pathname + location.search]); q.push(['trackPageView']); } catch (e) {}
+  try { if (typeof window.fbq === 'function') window.fbq('track', 'PageView'); } catch (e) {}
+  try { if (typeof window.gtag === 'function') window.gtag('event', 'page_view', { page_location: location.href, page_title: document.title }); } catch (e) {}
+  signal('view', { market: k });
+}
 function cookie(name) { var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
 function submit(form, btn, marketName) {
   if (form.getAttribute('data-mw-busy')) return;
@@ -163,9 +196,7 @@ function submit(form, btn, marketName) {
     say(form, btn, CFG.thanks[kind] || 'Thank you. Christian will be in touch shortly.', true);
     for (var k in L) if (L[k].tagName !== 'SELECT') L[k].value = '';
     if (f.consent) f.consent.checked = false;
-    try { if (window.fbq) window.fbq('track', 'Lead', { content_name: what }); } catch (e) {}
-    try { if (window.gtag) window.gtag('event', 'generate_lead', { form: what, market: marketName }); } catch (e) {}
-    try { if (window.dataLayer) window.dataLayer.push({ event: 'prestige_lead', form: what, market: marketName }); } catch (e) {}
+    signal('lead', { form: kind, market: marketName });
   };
   var fail = function () {
     form.removeAttribute('data-mw-busy');
@@ -226,6 +257,7 @@ function start() {
   comp._u = function () { if (!pending) { pending = true; (window.requestAnimationFrame || setTimeout)(render); } };
   var setRegion = comp.mwRegion.bind(comp);
   comp.mwRegion = function (k) {
+    var before = comp.state && comp.state.region;
     setRegion(k);
     try {   // each market has its own address: the address bar and the tab title follow the market shown
       var P = CFG.paths || {}, here = location.pathname.replace(/\/+$/, ''), known = false;
@@ -233,6 +265,7 @@ function start() {
       if (known && P[k] && P[k] !== here + location.search) history.replaceState(null, '', P[k]);
       if (CFG.titles && CFG.titles[k]) document.title = CFG.titles[k];
     } catch (e) {}
+    if (k !== before) pageView(k);
   };
   function fitMap() {   // the map is drawn to the width of its column, so it never needs a sideways scroll
     var mf = root.querySelector('.mw-mapfit'), w = mf ? Math.floor(mf.clientWidth) : 0;
@@ -259,7 +292,12 @@ function start() {
     if (a) { var id = a.getAttribute('href').slice(1); if (go(id, true)) { e.preventDefault(); try { history.replaceState(null, '', '#' + id); } catch (x) {} } return; }
     var out = t.closest('a[href]'), u = null;   // listings, sources and the booking page open in a new tab, so the visitor keeps this page
     try { if (out) u = new URL(out.getAttribute('href'), location.href); } catch (x) {}
-    if (u && /^https?:$/.test(u.protocol) && u.hostname !== location.hostname && !/(^|\.)baumannproperty\.com\.au$/.test(u.hostname)) { out.setAttribute('target', '_blank'); out.setAttribute('rel', 'noopener'); return; }
+    if (u && /^https?:$/.test(u.protocol) && u.hostname !== location.hostname && !/(^|\.)baumannproperty\.com\.au$/.test(u.hostname)) {
+      out.setAttribute('target', '_blank'); out.setAttribute('rel', 'noopener');
+      if (/(^|\.)calendly\.com$/.test(u.hostname)) signal('consult', { market: comp.state.region });
+      else if (/(^|\.)realestate\.com\.au$/.test(u.hostname)) signal('listing', { market: comp.state.region });
+      return;
+    }
     var b = t.closest('form[data-mw-form] button');
     if (b) { e.preventDefault(); submit(b.closest('form'), b, vals.r.name); }
   });
@@ -268,6 +306,13 @@ function start() {
   var fb = document.querySelectorAll('[data-mw-fallback]'); for (var i = 0; i < fb.length; i++) if (fb[i].parentNode) fb[i].parentNode.removeChild(fb[i]);   // the plain version in the page source gives way to the full page (one main heading at a time)
   if (location.hash.length > 1) setTimeout(function () { go(decodeURIComponent(location.hash.slice(1)), false); }, 60);
   window.BaumannMarketWatchReady = { asAt: CFG.asAt, market: comp.state.region };
+  signal('view', { market: comp.state.region });
+  var seen = false, t0 = Date.now();
+  function engaged() {   // half the page read and half a minute spent: a visitor worth showing an ad to
+    if (seen) return; var de = document.documentElement;
+    if (Date.now() - t0 >= 30000 && (window.pageYOffset + window.innerHeight) / Math.max(1, de.scrollHeight) >= 0.5) { seen = true; signal('engaged', { market: comp.state.region }); }
+  }
+  window.addEventListener('scroll', engaged, { passive: true }); setTimeout(engaged, 30500);
 }
 if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

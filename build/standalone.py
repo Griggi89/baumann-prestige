@@ -144,6 +144,7 @@ css = (':host{all:initial;display:block}\n' + css + '\n@media (max-width:640px){
 # ---------------------------------------------------------------- write the script
 def js(v): return json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029').replace('</', '<\\/')
 cfg = {k: CFG[k] for k in ('chat', 'email', 'hubspot', 'paths', 'titles', 'thanks')}; cfg['asAt'] = ASAT
+if CFG.get('ads'): cfg['ads'] = CFG['ads']   # conversion labels for the advertising tags
 out = open(os.path.join(HERE, 'runtime.js'), encoding='utf-8').read()
 built = os.environ.get('MW_BUILT') or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
 for k, v in (('@BUILT@', built), ('@ASAT@', ASAT), ('@CFG@', js(cfg)), ('@CSS@', js(css)), ('@AST@', js(AST)), ('@DATA@', js(DATA)), ('@GEO@', js(GEO)), ('@LOGIC@', logic)):
