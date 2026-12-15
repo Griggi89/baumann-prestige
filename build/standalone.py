@@ -46,7 +46,26 @@ assert '[Video' not in t and 'Play the video' not in t
 t = rep(t, '<span style="margin: 0 8px 0 20px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #9CA5AC">In preparation</span>', '<span class="mw-ph" style="margin: 0 8px 0 20px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #9CA5AC">In preparation</span>', 1, 'phone: in preparation label')
 t = rep(t, '<span style="border: 1px solid rgba(255,255,255,0.1); color: #9CA5AC; border-radius: 64px; padding: 8px 16px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase">', '<span class="mw-ph" style="border: 1px solid rgba(255,255,255,0.1); color: #9CA5AC; border-radius: 64px; padding: 8px 16px; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase">', 4, 'phone: in preparation chips')
 t = rep(t, '<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9CA5AC">Every residential listing advertised at $3 million and above in each market, checked daily.', '<p class="mw-ph" style="margin: 0; font-size: 14px; line-height: 1.6; color: #9CA5AC">Every residential listing advertised at $3 million and above in each market, checked daily.', 1, 'phone: strip small print')
-t = resub(t, r'<div style="([^"]*)">\n<span style="padding: 12px 0; margin-right: 8px; font-weight: 500">Market Watch</span>', None, 1, 'phone: in-page menu')
+# 15 Dec Chris: softer enquiry, "request private consult" instead of "submit your brief"
+t = rep(t, '>Submit your brief <span', '>Request a private consult <span', 3, 'buttons: request a private consult')
+t = rep(t, '<a href="#off-market" style="text-decoration: none; padding: 12px 0; color: #B5BCC1">Your brief</a>', '<a href="#off-market" style="text-decoration: none; padding: 12px 0; color: #B5BCC1">Private consult</a>', 1, 'menu: private consult')
+t = rep(t, 'text-transform: uppercase; color: #9CA5AC">Your brief</p>\n<h2', 'text-transform: uppercase; color: #9CA5AC">Private consult</p>\n<h2', 1, 'consult section label')
+t = rep(t, '>Submit your brief.</h2>', '>Request a private consult.</h2>', 1, 'consult section heading')
+t = rep(t, '>Tell us once what you want. We search for it, on the market and off it.</p>', '>Tell us where you are looking and what matters to you. Christian will call you for a private conversation, with no obligation.</p>', 1, 'consult section line')
+t = rep(t, '> Contact me about off-market homes. I agree', '> Contact me to arrange a private consult. I agree', 1, 'consult form consent')
+t = rep(t, '>Request off-market support <span', '>Request a private consult <span', 1, 'consult form button')
+assert 'Submit your brief' not in t
+# 15 Dec Chris: the row of in-page links "looks busy ... maybe in a sandwich menu": the row goes, its links move into a menu button in the header and in the sticky bar
+m = re.search(r'<div style="position: relative; border-bottom: 1px solid rgba\(255,255,255,0\.1\)">\n<div style="max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 14px">\n(.*?)</div>\n</div>\n', t, re.S)
+links = re.findall(r'<a href="(#[\w-]+)"[^>]*>([^<]+)</a>', m.group(1)); assert len(links) == 7, links
+t = t[:m.start()] + t[m.end():]; log.append('  1  in-page link row removed (%d links kept for the menu)' % len(links))
+MENU = ('<details class="mw-menu"><summary aria-label="Page menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"></path></svg></summary>'
+        '<div class="mw-menu-panel">' + ''.join('<a href="%s">%s</a>' % (h, l) for h, l in links) + '</div></details>')
+def after_link(t, marker, name):
+    i = t.index(marker); j = t.index('</a>', i) + 4; log.append('  1  menu button: ' + name); return t[:j] + '\n' + MENU + t[j:]
+t = after_link(t, ">Let's Chat <span", 'header')
+t = after_link(t, '<div style="position: sticky; top: 0; z-index: 30;', 'sticky bar')
+assert t.count('class="mw-menu"') == 2
 
 # ---------------------------------------------------------------- template -> tree
 VOID = {'img', 'input', 'br', 'hr', 'link', 'meta', 'source', 'wbr'}
@@ -95,7 +114,14 @@ def trim(kids):   # no whitespace-only text at the very edges of the page
 AST = trim(root[2])
 holes = set(re.findall(r'\{\{\s*([\w.$]+)\s*\}\}', t))
 css = re.sub(r'body\{[^}]*\}\s*', '', css).strip()
-css = ':host{all:initial;display:block}\n' + css + '\n@media (max-width:640px){.mw-ph{display:none!important}}'
+css = (':host{all:initial;display:block}\n' + css + '\n@media (max-width:640px){.mw-ph{display:none!important}}\n'
+       '.mw-menu{position:relative;flex:0 0 auto}\n'
+       '.mw-menu summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;box-sizing:border-box;border:1px solid rgba(255,255,255,0.4);border-radius:4px;color:#FFFFFF;cursor:pointer}\n'
+       '.mw-menu summary::-webkit-details-marker{display:none}\n'
+       '.mw-menu summary:hover,.mw-menu[open] summary{background:rgba(255,255,255,0.08)}\n'
+       '.mw-menu-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:220px;box-sizing:border-box;padding:8px;background:#152A3A;border:1px solid rgba(255,255,255,0.14);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,0.35);display:flex;flex-direction:column}\n'
+       '.mw-menu-panel a{display:block;padding:10px 14px;border-radius:4px;font-size:15px;line-height:1.4;color:#FFFFFF;text-decoration:none;white-space:nowrap}\n'
+       '.mw-menu-panel a:hover{background:rgba(255,255,255,0.07);color:#FFFFFF}')
 
 # ---------------------------------------------------------------- write the script
 def js(v): return json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029').replace('</', '<\\/')

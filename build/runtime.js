@@ -154,7 +154,7 @@ function submit(form, btn, marketName) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say(form, btn, 'Please add a valid email address.'); L['Email'].focus(); return; }
   if (L['Listing link'] && !/^https?:\/\/\S+\.\S+/i.test(link)) { say(form, btn, 'Please paste the link to the listing.'); L['Listing link'].focus(); return; }
   if (f.consent && !f.consent.checked) { say(form, btn, 'Please tick the box so we may contact you.'); f.consent.focus(); return; }
-  var what = { brief: 'Off-market brief', guide: 'Buying guide request', risk: 'Risk Check request' }[kind] || 'Enquiry';
+  var what = { brief: 'Private consult request', guide: 'Buying guide request', risk: 'Risk Check request' }[kind] || 'Enquiry';
   var lines = ['Baumann Prestige Market Watch: ' + what, 'Market on the page: ' + marketName];
   for (var k in L) if (k !== 'Email' && k !== 'First name' && k !== 'Phone' && val(k)) lines.push(k + ': ' + val(k));
   lines.push('Page: ' + location.href.split('#')[0]);
@@ -182,7 +182,7 @@ function submit(form, btn, marketName) {
   if (phone) body.fields.push({ name: 'phone', value: phone });
   body.fields.push({ name: hs.message || 'message', value: lines.join('\n') });
   var hutk = cookie('hubspotutk'); if (hutk) body.context.hutk = hutk;
-  fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + hs.portal + '/' + hs.form, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  fetch('https://' + (hs.host || 'api.hsforms.com') + '/submissions/v3/integration/submit/' + hs.portal + '/' + hs.form, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(function (r) { if (r.ok) done(); else fail(); }, fail);
 }
 
@@ -220,8 +220,15 @@ function start() {
   render();
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go(id, smooth) { var t = id && root.getElementById(id); if (t) t.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'auto', block: 'start' }); return !!t; }
+  function closeMenus(t) {   // the page menu shuts after a choice, on a click elsewhere and on Escape
+    var open = root.querySelectorAll('details.mw-menu[open]');
+    for (var i = 0; i < open.length; i++) if (!t || !open[i].contains(t) || (t.closest && t.closest('.mw-menu-panel a'))) open[i].removeAttribute('open');
+  }
+  document.addEventListener('click', function (e) { if (!host.contains(e.target)) closeMenus(null); });
+  root.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(null); });
   root.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
+    closeMenus(t);
     var a = t.closest('a[href^="#"]');
     if (a) { var id = a.getAttribute('href').slice(1); if (go(id, true)) { e.preventDefault(); try { history.replaceState(null, '', '#' + id); } catch (x) {} } return; }
     var b = t.closest('form[data-mw-form] button');

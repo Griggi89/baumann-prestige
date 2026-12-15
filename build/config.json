@@ -1,17 +1,26 @@
 {
   "chat": "https://calendly.com/christian-baumannproperty/30min",
   "email": "christian@baumannproperty.com.au",
-  "hubspot": {"portal": "", "form": "", "message": "message"},
-  "paths": {"byron": "/prestige/byron-bay", "nr": "/prestige/northern-rivers", "gc": "/prestige/gold-coast"},
+  "hubspot": {
+    "portal": "442341745",
+    "form": "f1f4edaf-7ca6-4a0d-97c0-f72837310eb5",
+    "host": "api-ap1.hsforms.com",
+    "message": "message"
+  },
+  "paths": {
+    "byron": "/prestige/byron-bay",
+    "nr": "/prestige/northern-rivers",
+    "gc": "/prestige/gold-coast"
+  },
   "titles": {},
   "thanks": {
-    "brief": "Thank you. Christian will be in touch shortly.",
+    "brief": "Thank you. Christian will be in touch shortly to arrange your private consult.",
     "guide": "Thank you. Christian will send the guide to your inbox.",
     "risk": "Thank you. Christian will be in touch about your Risk Check shortly."
   },
   "images": {
     "/_blob/39d935e09c33d1fe2de82127fee2a6e4": "baumann-prestige-logo.png",
-    "/_blob/dbc4b852474cf6b78180cef0bbcb74f5": "hero-byron-cape-byron-lighthouse.jpg",
+    "/_blob/dbc4b852474cf6b78180cef0bbcb74f5": "hero-byron-lighthouse.jpg",
     "/_blob/408d0e124cc09df8e1ef5bb4c6828545": "hero-northern-rivers-lennox-head.jpg",
     "/_blob/16fe3ce8e32e0a3bfdf1df592a326fa4": "hero-gold-coast-surfers-paradise.jpg"
   }

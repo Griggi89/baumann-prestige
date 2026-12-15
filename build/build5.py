@@ -156,7 +156,7 @@ REVIEWS = '<a href="https://maps.app.goo.gl/5AdaTo69kgTuXpPd8" style="align-self
 # 13 Dec 2026 00:27-00:29 Chris: "chuck a landmark out the back" + a lighthouse (Byron), a headland beach (Northern Rivers), surf and the skyline (Gold Coast).
 # His three pictures are small web copies with no known owner, so each market gets a free-licence stand-in of the same subject, credited on the picture.
 HERO_IMG = [  # market, picture, where the subject sits, photographer, the photo's own page, licence, licence deed
-    ('byron', '/_blob/dbc4b852474cf6b78180cef0bbcb74f5', '72% 20%', 'BobTanGo', 'https://commons.wikimedia.org/wiki/File:Wategos_Bay_and_the_Byron_Bay_Lighthouse.jpg', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'),
+    ('byron', '/_blob/dbc4b852474cf6b78180cef0bbcb74f5', '80% 15%', 'BobTanGo', 'https://commons.wikimedia.org/wiki/File:Wategos_Bay_and_the_Byron_Bay_Lighthouse.jpg', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'),
     ('nr', '/_blob/408d0e124cc09df8e1ef5bb4c6828545', '75% 25%', 'Tony 1212', 'https://commons.wikimedia.org/wiki/File:Pat_Morton_Lookout_Dec_2024-3.jpg', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'),
     ('gc', '/_blob/16fe3ce8e32e0a3bfdf1df592a326fa4', '100% 0%', 'Kgbo', 'https://commons.wikimedia.org/wiki/File:Skylines_of_Surfers_Paradise_seen_from_Home_of_the_Arts,_Queensland,_2023_(panorama)_03.jpg', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'),
 ]
@@ -164,7 +164,7 @@ def hero_if(k): return '<sc-if value="{{ show.%s }}" hint-placeholder-val="{{ %s
 HERO_PHOTOS = '\n'.join(hero_if(k) + '<img src="' + u + '" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ' + pos + '"></sc-if>' for k, u, pos, who, page, lic, deed in HERO_IMG)
 HERO_E = 'max(50% + 105px, 820px)'   # where the words end: the picture stays almost dark up to here, at any width
 HERO_SCRIM = ('linear-gradient(180deg, rgba(8,31,47,0.15) 0%, rgba(8,31,47,0) 30%, rgba(8,31,47,0) 55%, rgba(8,31,47,0.9) 90%, #081F2F 100%), '
-              'linear-gradient(90deg, rgba(8,31,47,0.97) 0%, rgba(8,31,47,0.96) {e}, rgba(8,31,47,0.72) calc({e} + 110px), rgba(8,31,47,0.42) calc({e} + 330px), rgba(8,31,47,0.32) calc({e} + 600px))').format(e=HERO_E)
+              'linear-gradient(90deg, rgba(8,31,47,0.97) 0%, rgba(8,31,47,0.96) {e}, rgba(8,31,47,0.62) calc({e} + 110px), rgba(8,31,47,0.28) calc({e} + 300px), rgba(8,31,47,0.14) calc({e} + 520px))').format(e=HERO_E)
 HERO_CREDITS = '\n'.join(hero_if(k) + '<p style="position: absolute; right: 40px; bottom: 10px; margin: 0; font-size: 11px; line-height: 1.4; color: #9CA5AC">Photo: <a href="' + page + '" style="color: inherit">' + who + '</a> || <a href="' + deed + '" style="color: inherit">' + lic + '</a> || cropped</p></sc-if>' for k, u, pos, who, page, lic, deed in HERO_IMG)
 STRIP_HERO = '\n'.join([
     '<div style="border-bottom: 1px solid rgba(255,255,255,0.1)">',

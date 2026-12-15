@@ -60,5 +60,7 @@ print(''.join(l[:200] + '\n' for l in run([os.path.join(HERE, 'data.py'), os.pat
 print(''.join(l[:200] + '\n' for l in run([os.path.join(HERE, 'geo3.py')]).split('\n') if l[:6].strip() in ('byron', 'nr', 'gc')), end='')
 run([os.path.join(HERE, 'build5.py'), os.path.join(WORK, 'out')])
 print(run([os.path.join(HERE, 'standalone.py'), os.path.join(WORK, 'out', 'MarketWatch.dc.html'), OUT, AS_AT]).strip().split('\n')[-1])
-json.dump({'asAt': as_at, 'asAtText': AS_AT, 'live': live}, open(prev_path, 'w'), ensure_ascii=False, indent=1)
+import hashlib
+rev = hashlib.sha1(open(os.path.join(OUT, 'market-watch.js'), 'rb').read()).hexdigest()[:10]   # changes whenever the page script changes; loader.js uses it to fetch the new build
+json.dump({'asAt': as_at, 'asAtText': AS_AT, 'rev': rev, 'live': live}, open(prev_path, 'w'), ensure_ascii=False, indent=1)
 print('written', os.path.join(OUT, 'market-watch.js'))
