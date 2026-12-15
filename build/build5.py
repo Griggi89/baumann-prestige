@@ -175,7 +175,7 @@ STRIP_HERO = '\n'.join([
     '<span style="margin: 0 8px 0 20px; %s">In preparation</span>' % LABEL,
     ' '.join(PREP % n for n in LATER),
     '</div>',
-    '<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9CA5AC">Every residential listing advertised at $3 million and above, checked daily. Asking prices only, not sale prices or valuations.</p>',   # 15 Dec 19:46 Chris: his wording, the sentence on when the check began is deleted
+    '<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9CA5AC">Number of publicly listed residential properties above $3 million {{ r.inPlace }}. Asking prices only, not sale prices or valuations.</p>',   # 16 Dec 07:41 Chris: "Number of publicly listed residential properties above $3m in (e.g. Byron Shire / Gold Coast etc, needs to update accordingly)"; the market follows the selected tab
     '</div>',
     '</div>',
     '<div style="position: relative; overflow: hidden">',   # the hero, with a landmark of the chosen market out the back

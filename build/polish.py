@@ -98,7 +98,7 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
             '<a href="#numbers">The numbers</a><a href="#moves">Price cuts</a><a href="#areas">Where the stock sits</a><a href="#guide">Before you offer</a><a href="#risk-check">Risk Check</a><a href="#service">What we do</a><a href="#off-market">Private consult</a>', 1, 'menu in page order')
 
     # ---- hero
-    m = re.search(r'<p class="mw-ph" style="margin: 0; font-size: 14px; line-height: 1\.6; color: #9CA5AC">(Every residential listing advertised[^<]*)</p>\n', t); assert m, 'method note'
+    m = re.search(r'<p class="mw-ph" style="margin: 0; font-size: 14px; line-height: 1\.6; color: #9CA5AC">(Number of publicly listed residential properties[^<]*)</p>\n', t); assert m, 'method note'
     note = m.group(1); t = t[:m.start()] + t[m.end():]; log.append('  1  method note taken out of the markets bar')
     t = rep(t, '<div style="max-width: 1320px; margin: 0 auto; padding: 24px 40px 28px; display: flex; flex-direction: column; gap: 14px">', '<div style="max-width: 1320px; margin: 0 auto; padding: 14px 40px; display: flex; flex-direction: column; gap: 14px">', 1, 'markets bar: tighter')
     t = sub1(t, r'<span class="mw-ph" style="margin: 0 8px 0 20px;[^"]*">In preparation</span>\n<span class="mw-ph"[^\n]*>Melbourne</span>\n',
