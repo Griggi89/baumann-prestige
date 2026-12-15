@@ -49,7 +49,9 @@ def phone_map(g):
     over = [(W - 106, H - 56, W, H), (0, H - 44, 140, H)]              # the zoom buttons (side by side on the narrow map, so they cover no circle) and the scale bar
     sea = None
     if g.get('sea'):                                                   # "Pacific Ocean" moves left far enough to fit the narrow box
-        sea = [min(g['sea'][0], round(100 - 108 / W * 100, 1)), g['sea'][1]]; sx, sy = sea[0] * W / 100, sea[1] * H / 100; over.append((sx - 2, sy - 2, sx + 104, sy + 18))
+        sea = [min(g['sea'][0], round(100 - 108 / W * 100, 1)), g['sea'][1]]
+        if sea[0] < g['sea'][0] and sea[1] >= 10: sea[1] = round(sea[1] - 4.5, 1)   # moved left, it would sit on the headland below it: a little higher keeps it on open water
+        sx, sy = sea[0] * W / 100, sea[1] * H / 100; over.append((sx - 2, sy - 2, sx + 104, sy + 18))
     for zi, z in enumerate(Z):
         bub = [(a['x'] * z - a['dia'] / 2, a['y'] * z - a['dia'] / 2, a['x'] * z + a['dia'] / 2, a['y'] * z + a['dia'] / 2) for a in A]
         placed = [lbox(a['x'] * z, a['y'] * z, a['dia'] / 2, a['w'], a['side']) for a in A if 'side' in a]
