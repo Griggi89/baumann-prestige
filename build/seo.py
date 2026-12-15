@@ -290,7 +290,8 @@ def apply(t, logic, DATA, GEO, CFG, log):
     # 18:09 Chris, screenshot of the transfer duty row: "can you always say an estimate of (never quote exact figures, depends on purchasing structure etc)"
     one('>$273,237</span>', '>$273,000</span>', 'transfer duty as an estimate: New South Wales', 2)
     one('>$268,025</span>', '>$268,000</span>', 'transfer duty as an estimate: Queensland')
-    one('>in transfer duty on a $5 million home. <span', '>is an estimate of the transfer duty on a $5 million home; it depends on your purchasing structure. <span', 'transfer duty: "an estimate of", depends on purchasing structure', 3)
+    # 18:20 Chris: '$273,000 is an estimate of the transfer duty on a $5 million home; ask your accountant'
+    one('>in transfer duty on a $5 million home. <span', '>is an estimate of the transfer duty on a $5 million home; ask your accountant. <span', 'transfer duty: "an estimate of", ask your accountant', 3)
     one('>Before you offer || {{ r.name }}</p>', '>From the {{ r.head }} luxury property buying guide</p>', 'four numbers: the label points to the guide (18:02 Chris: indicate there is a report, without offering it)')
     one('<a href="#numbers">The numbers</a><a href="#moves">Price cuts</a><a href="#areas">Where the stock sits</a><a href="#guide">Before you offer</a><a href="#risk-check">Risk Check</a><a href="#service">What we do</a><a href="#off-market">Private consult</a>',
         '<a href="#numbers">The numbers</a><a href="#moves">Price cuts</a><a href="#protect">How we protect you</a><a href="#areas">Where the stock sits</a><a href="#suburbs">Areas we cover</a><a href="#guide">Before you offer</a>'
