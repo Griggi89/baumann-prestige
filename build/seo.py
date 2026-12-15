@@ -87,14 +87,14 @@ def north(place, places, titlecase):
 COPY = {
     'byron': dict(north('Byron Bay', 'Byron Bay', True),
                   title='Byron Bay Buyers Agent || Baumann Prestige',
-                  description='Independent buyers agent for $3m+ homes in Byron Bay and the Northern Rivers. Fair value and risk checked before you buy. Request a private consult.'),
+                  description='Independent buyers agent for luxury homes in Byron Bay and the Northern Rivers. Fair value and risk checked before you buy. Request a private consult.'),
     'nr': dict(north('Northern Rivers', 'the Northern Rivers', True),
                title='Northern Rivers Buyers Agent || Baumann Prestige',
-               description='Independent buyers agent for $3m+ homes in the Northern Rivers and Byron Bay. Fair value and risk checked before you buy. Request a private consult.'),
+               description='Independent buyers agent for luxury homes in the Northern Rivers and Byron Bay. Fair value and risk checked before you buy. Request a private consult.'),
     'gc': {
         'kw': 'Gold Coast',
         'title': 'Gold Coast Buyers Agent || Baumann Prestige',
-        'description': 'Independent buyers agent for prestige and waterfront homes above $3m on the Gold Coast. We act only for the buyer. Request a private consult.',
+        'description': 'Independent buyers agent for luxury homes on the Gold Coast. We act only for the buyer. Request a private consult.',
         'h1': 'Independent Prestige Buyers Agent for the Gold Coast',
         'chip': 'Market Watch || the Gold Coast luxury market, tracked move by move',
         'sub': 'Baumann Prestige is the independent buyers agent Gold Coast buyers turn to for prestige and waterfront homes above $3 million. We act only for the buyer, we are not a selling agent.',
@@ -388,10 +388,22 @@ def static(k):
           '</div>']
     faqld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in c['faq']]}
     places = ['Byron Bay', 'Bangalow', 'Suffolk Park', 'Broken Head', 'Coopers Shoot', 'Newrybar', 'Lennox Head', 'Ballina'] if k != 'gc' else ['Gold Coast', 'Sovereign Islands', 'Hope Island', 'Sanctuary Cove', 'Broadbeach Waters', 'Mermaid Beach', 'Burleigh Heads']
-    svc = {'@context': 'https://schema.org', '@type': 'Service', 'serviceType': "Buyer's agent for prestige homes", 'name': c['h1'], 'url': url, 'description': c['description'],
-           'provider': {'@type': 'Organization', 'name': 'Baumann Prestige', 'url': SITE + '/prestige', 'parentOrganization': {'@type': 'Organization', 'name': 'Baumann Property Pty Ltd', 'url': SITE + '/'},
-                        'founder': {'@type': 'Person', 'name': 'Christian Baumann'}},
-           'areaServed': [{'@type': 'Place', 'name': '%s, %s, Australia' % (x, 'Queensland' if k == 'gc' else 'New South Wales')} for x in places]}
+    # 15 Dec: organisation details machines can read (who Baumann Prestige belongs to, the founder, the public profiles). Facts only, no star-rating markup.
+    ORG, PERSON, PRESTIGE = SITE + '/#organization', SITE + '/#christian-baumann', SITE + '/prestige#organization'
+    svc = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': ORG, 'name': 'Baumann Property', 'legalName': 'Baumann Property Pty Ltd', 'url': SITE + '/',
+         'description': "Independent buyer's agency based in Byron Bay, New South Wales. It acts only for property buyers, never for sellers, across Australia.",
+         'address': {'@type': 'PostalAddress', 'addressLocality': 'Byron Bay', 'addressRegion': 'NSW', 'addressCountry': 'AU'},
+         'areaServed': {'@type': 'Country', 'name': 'Australia'}, 'founder': {'@id': PERSON},
+         'sameAs': ['https://www.linkedin.com/company/baumann-property', 'https://www.instagram.com/baumannproperty', REVIEWS]},
+        {'@type': 'Person', '@id': PERSON, 'name': 'Christian Baumann', 'jobTitle': 'Founder and Director', 'worksFor': {'@id': ORG},
+         'description': 'Founder and director of Baumann Property. Licensed real estate agent in every Australian state, engineer (Bachelor of Engineering, Master of Science) and former McKinsey consultant.',
+         'sameAs': ['https://www.linkedin.com/in/christian-baumann-73b4ba159']},
+        {'@type': 'Organization', '@id': PRESTIGE, 'name': 'Baumann Prestige', 'url': SITE + '/prestige',
+         'description': "The buyer's agency of Baumann Property for luxury homes in Byron Bay, the Northern Rivers and the Gold Coast.",
+         'parentOrganization': {'@id': ORG}, 'founder': {'@id': PERSON}},
+        {'@type': 'Service', '@id': url + '#service', 'serviceType': "Buyer's agent for prestige homes", 'name': c['h1'], 'url': url, 'description': c['description'], 'provider': {'@id': PRESTIGE},
+         'areaServed': [{'@type': 'Place', 'name': '%s, %s, Australia' % (x, 'Queensland' if k == 'gc' else 'New South Wales')} for x in places]}]}
     ld = lambda o: '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
     head = '\n'.join(['<link rel="canonical" href="%s">' % url, ld(faqld), ld(svc)])   # no star-rating markup: a business's own reviews are not eligible, and the brief says not to add it
     return {'title': c['title'], 'description': c['description'], 'canonical': url, 'head': head, 'body': '\n'.join(B)}

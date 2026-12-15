@@ -175,7 +175,7 @@ STRIP_HERO = '\n'.join([
     '<span style="margin: 0 8px 0 20px; %s">In preparation</span>' % LABEL,
     ' '.join(PREP % n for n in LATER),
     '</div>',
-    '<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9CA5AC">Every residential listing advertised at $3 million and above in each market, checked daily. The daily check began on %s and was widened to $3 million and above on %s. Asking prices only, not sale prices or valuations.</p>' % (START, BAND_FROM),
+    '<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #9CA5AC">Every residential listing advertised at $3 million and above, checked daily. Asking prices only, not sale prices or valuations.</p>',   # 15 Dec 19:46 Chris: his wording, the sentence on when the check began is deleted
     '</div>',
     '</div>',
     '<div style="position: relative; overflow: hidden">',   # the hero, with a landmark of the chosen market out the back
@@ -248,7 +248,7 @@ NUMBERS = '\n'.join([
     tile('{{ r.cuts }}', 'price cuts', 'since daily tracking began on 2 December'),
     tile('{{ r.gone }}', 'no longer listed', 'sold, under offer or withdrawn since 2 December'),
     '</div>',
-    '<p style="margin: 0; max-width: 980px; font-size: 15px; line-height: 1.6; color: #B5BCC1">Where a guide is a range, its midpoint is used. The daily check began on %s at a higher price floor and was widened to $3 million and above on %s. New listings, price cuts and homes that left the market are counted from the day a home came into the check.</p>' % (START, BAND_FROM),
+    '<p style="margin: 0; max-width: 980px; font-size: 15px; line-height: 1.6; color: #B5BCC1">Where a guide is a range, its midpoint is used. New listings, price cuts and homes that left the market are counted from the day a home came into the check.</p>',   # 15 Dec 19:46 Chris: same sentence deleted here too
     '</section>',
     '', ''])
 
