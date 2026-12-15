@@ -5,7 +5,7 @@ if (window.__baumannMarketWatch) return;
 window.__baumannMarketWatch = true;
 var SCRIPT = document.currentScript;
 var BASE = SCRIPT && SCRIPT.src ? SCRIPT.src.split('?')[0].replace(/[^\/]*$/, '') : '';
-var CFG = {"chat":"https://calendly.com/christian-baumannproperty/30min","email":"christian@baumannproperty.com.au","hubspot":{"portal":"442341745","form":"f1f4edaf-7ca6-4a0d-97c0-f72837310eb5","host":"api-ap1.hsforms.com","message":"message"},"paths":{"byron":"/prestige","gc":"/prestige/gold-coast","nr":"/prestige?market=northern-rivers"},"titles":{"byron":"Byron Bay Buyers Agent || $3m+ Homes || Baumann Prestige","nr":"Northern Rivers Buyers Agent || $3m+ || Baumann Prestige","gc":"Gold Coast Buyers Agent || $3m+ Homes || Baumann Prestige"},"thanks":{"brief":"Thank you. Christian will be in touch shortly to arrange your private consult.","guide":"Thank you. Christian will send the guide to your inbox.","risk":"Thank you. Christian will call you about this home and confirm the Risk Check fee before any work starts."},"asAt":"15 December 2026"};
+var CFG = {"chat":"https://calendly.com/christian-baumannproperty/30min","email":"christian@baumannproperty.com.au","hubspot":{"portal":"442341745","form":"f1f4edaf-7ca6-4a0d-97c0-f72837310eb5","host":"api-ap1.hsforms.com","message":"message"},"paths":{"byron":"/prestige","gc":"/prestige/gold-coast","nr":"/prestige?market=northern-rivers"},"titles":{"byron":"Byron Bay Buyers Agent || $3m+ Homes || Baumann Prestige","nr":"Northern Rivers Buyers Agent || $3m+ || Baumann Prestige","gc":"Gold Coast Buyers Agent || $3m+ Homes || Baumann Prestige"},"thanks":{"brief":"Thank you. Christian will be in touch shortly to arrange your private consult.","guide":"Thank you. Christian will send the guide to your inbox.","risk":"Thank you. Christian will call you about this home and confirm the Risk Check fee before any work starts."},"asAt":"15 December 2026","ads":{"googleLead":"AW-18635985898/tuqnCISN5cwdEOqnqrZF"}};
 var USER = window.BaumannMarketWatch || {};
 for (var ck in USER) if (Object.prototype.hasOwnProperty.call(USER, ck)) CFG[ck] = USER[ck];
 var CSS = ":host{all:initial;display:block}\na{color:#FFFFFF}a:hover{color:#9CA5AC}\n.mw-t{border-collapse:separate;border-spacing:0;overflow:clip}\n.mw-t tbody tr:last-child>*{border-bottom:0}\n.mw-g summary::-webkit-details-marker{display:none}\n.mw-g[open] .mw-x{transform:rotate(45deg)}\n[id]{scroll-margin-top:76px}\n@media (max-width:640px){.mw-ph{display:none!important}}\n.mw-menu{position:relative;flex:0 0 auto}\n.mw-menu summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;box-sizing:border-box;border:1px solid rgba(255,255,255,0.4);border-radius:4px;color:#FFFFFF;cursor:pointer}\n.mw-menu summary::-webkit-details-marker{display:none}\n.mw-menu summary:hover,.mw-menu[open] summary{background:rgba(255,255,255,0.08)}\n.mw-menu-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:220px;box-sizing:border-box;padding:8px;background:#152A3A;border:1px solid rgba(255,255,255,0.14);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,0.35);display:flex;flex-direction:column}\n.mw-menu-panel a{display:block;padding:10px 14px;border-radius:4px;font-size:15px;line-height:1.4;color:#FFFFFF;text-decoration:none;white-space:nowrap}\n.mw-menu-panel a:hover{background:rgba(255,255,255,0.07);color:#FFFFFF}\n.mw-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}\n@media (max-width:980px){.mw-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}\n.mw-next{display:inline-block;padding:11px 0;align-self:flex-start;font-size:16px;font-weight:500;line-height:1.4;color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.4);text-underline-offset:6px}\n.mw-next:hover{color:#FFFFFF;text-decoration-color:#FFFFFF}\n.mw-rows4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px}\n@media (max-width:860px){.mw-rows4{grid-template-columns:minmax(0,1fr)}}\ninput::placeholder{color:#8A949C;opacity:1}\n.mw-page{overflow-x:hidden;overflow-x:clip}\ninput:not([type=checkbox]),select,textarea{font-size:16px}\np a,figcaption a{padding:15px 0}\n.mw-site{display:none!important}\n.mw-menu-h{margin-top:6px;padding:12px 14px 4px;border-top:1px solid rgba(255,255,255,0.14);font-size:12px;line-height:1.4;letter-spacing:0.04em;text-transform:uppercase;color:#9CA5AC}\n.mw-hit{display:none}\n@media (hover:none),(pointer:coarse),(max-width:860px){.mw-hit{display:block}}\n.mw-cutcards{display:none}\n.mw-home-t{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}\n.mw-home-a{min-width:0}\n.mw-home-p{margin-left:auto;text-align:right;color:#B5BCC1;font-size:13px}\n.mw-more{align-self:flex-start;margin-top:10px;min-height:44px;box-sizing:border-box;padding:10px 16px;font:inherit;font-size:14px;font-weight:500;line-height:1.4;color:#FFFFFF;background:transparent;border:1px solid rgba(255,255,255,0.4);border-radius:4px;cursor:pointer}\n.mw-more:hover{background:rgba(255,255,255,0.08)}\n@media (max-width:1080px){\n.mw-nav{flex-wrap:nowrap!important;gap:8px 12px!important}\n.mw-navl{display:none!important}\na.mw-site,span.mw-site{display:block!important}\n.mw-navr{flex:0 0 auto;flex-wrap:nowrap!important;gap:8px!important}\n.mw-logo{flex:0 1 auto;min-width:0}\n.mw-menu-panel{max-height:calc(100vh - 96px);overflow-y:auto}\n}\n@media (max-width:900px){\n.mw-hero{display:flex;flex-direction:column}\n.mw-hero-shade{display:none}\n.mw-hero-in,.mw-lead{display:contents!important}\n.mw-hero-copy{order:1;flex:0 0 auto!important;padding:40px 40px 32px}\n.mw-h1{order:1}\n.mw-sub{order:2}\n.mw-cta{order:3}\n.mw-rev{order:4}\n.mw-ticks{order:5}\n.mw-hi{order:2;position:static!important;width:100%!important;height:260px!important}\n.mw-hi-byron{object-position:88% 0!important}\n.mw-hi-nr{object-position:50% 50%!important}\n.mw-hi-gc{object-position:75% 50%!important}\n.mw-hero-credit{order:3;position:static!important;margin:6px 40px 0!important;text-align:right}\n.mw-hero-card{order:4;flex:0 0 auto!important;margin:20px 40px 40px}\n}\n@media (max-width:860px){\n.mw-cutwrap{display:none}\n.mw-cutcards{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,0.4)}\n.mw-cutcard{display:flex;flex-direction:column;gap:2px;padding:4px 0 14px;border-bottom:1px solid rgba(255,255,255,0.1)}\n.mw-cutcard a{align-self:flex-start;padding:11px 0 7px;font-weight:500;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.4);text-underline-offset:4px}\n.mw-cut-p{margin:0;font-size:15px;line-height:1.5}\n.mw-cut-d{color:#B5BCC1;white-space:nowrap}\n.mw-cut-m{margin:0;font-size:13px;line-height:1.5;color:#B5BCC1}\n}\n@media (max-width:640px){\n.mw-x{padding-left:20px!important;padding-right:20px!important}\n.mw-y{padding-top:40px!important;padding-bottom:40px!important;row-gap:32px!important}\n.mw-tabsbar{padding-top:8px!important;padding-bottom:8px!important}\n.mw-tabs{flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}\n.mw-tabs::-webkit-scrollbar{display:none}\n.mw-tabs>button{flex:0 0 auto;white-space:nowrap}\n.mw-hero-copy{padding:22px 20px 20px;gap:14px!important}\n.mw-h1{font-size:30px!important;line-height:1.08!important}\n.mw-sub{font-size:17px!important}\n.mw-cta{flex-direction:column;flex-wrap:nowrap!important;align-items:stretch!important;gap:10px!important}\n.mw-cta a{justify-content:center}\n.mw-ticks{font-size:15px}\n.mw-side{gap:14px!important}\n.mw-side p+p{font-size:16px!important;line-height:1.45!important}\n.mw-hi{height:200px!important}\n.mw-hero-credit{margin:6px 20px 0!important}\n.mw-hero-card{margin:18px 20px 32px}\n.mw-grid3{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}\n.mw-tile{padding:14px!important;gap:6px!important}\n.mw-tile-n{font-size:26px!important}\n.mw-tile-t{font-size:15px!important;line-height:1.3!important}\n.mw-tile-b{display:none}\n.mw-tile-b.mw-keep{display:block;font-size:13px!important}\n.mw-proof{padding-top:32px!important;padding-bottom:32px!important}\n.mw-areas{min-width:0!important}\n.mw-areas th:nth-child(n+4),.mw-areas td:nth-child(n+4){display:none}\n.mw-home{align-items:flex-start!important;padding:9px 0!important}\n.mw-home>span:first-child{margin-top:6px}\n.mw-home-t{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:2px}\n.mw-home-a{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.mw-home-p{margin-left:0;text-align:left}\n.mw-more{width:100%}\n.mw-cards{gap:10px!important}\n.mw-cards>div{padding:16px 18px!important;gap:6px!important}\nform[data-mw-form=\"guide\"],form[data-mw-form=\"brief\"]{padding:20px!important}\nform[data-mw-form] button{width:100%;justify-content:center;white-space:nowrap}\n}\n@media (max-width:480px){\n.mw-nav{padding:8px 16px!important}\n.mw-logo{overflow:hidden;width:clamp(100px,38vw,160px)}\n.mw-logo img{width:calc(clamp(100px,38vw,160px) / 0.599)!important;max-width:none!important}\n.mw-chat{min-height:44px;box-sizing:border-box;padding:8px 12px!important;font-size:15px!important;gap:8px!important;white-space:nowrap}\n}\n@media (max-width:350px){.mw-chat span{display:none!important}}\n.mw-sub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}\n.mw-area{border-top:1px solid rgba(255,255,255,0.14);padding:18px 0 22px}\n.mw-area summary{list-style:none;display:flex;flex-direction:column;gap:6px}\n.mw-area summary::-webkit-details-marker{display:none}\n.mw-area h3{margin:0;font-family:'Helvetica Now Display','Inter Tight','Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:20px;line-height:1.25}\n.mw-area summary span{font-size:12px;line-height:1.5;letter-spacing:0.04em;text-transform:uppercase;color:#9CA5AC}\n.mw-area p{margin:8px 0 0;font-size:15px;line-height:1.6;color:#B5BCC1}\n@media (min-width:641px){.mw-area summary{pointer-events:none}}\n@media (max-width:980px){.mw-sub3{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media (max-width:640px){\n.mw-sub3{grid-template-columns:minmax(0,1fr)}\n.mw-area{padding:0}\n.mw-area summary{cursor:pointer;position:relative;min-height:44px;box-sizing:border-box;padding:12px 32px 12px 0;gap:2px}\n.mw-area summary::after{content:\"+\";position:absolute;right:2px;top:12px;font-size:22px;line-height:1;color:#B5BCC1}\n.mw-area[open] summary::after{content:\"\\2212\"}\n.mw-area p{margin:0;padding:0 0 16px}\n}\n.mw-faq details{border-top:1px solid rgba(255,255,255,0.14)}\n.mw-faq details:last-child{border-bottom:1px solid rgba(255,255,255,0.14)}\n.mw-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;min-height:44px;box-sizing:border-box;padding:16px 0;font-family:'Helvetica Now Display','Inter Tight','Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:19px;line-height:1.35}\n.mw-faq summary::-webkit-details-marker{display:none}\n.mw-faq summary::after{content:\"+\";flex:0 0 auto;font-size:22px;line-height:1.2;color:#B5BCC1}\n.mw-faq details[open] summary::after{content:\"\\2212\"}\n.mw-faq p{margin:0;padding:0 0 18px;max-width:760px;color:#B5BCC1}\n.mw-tabs>a{flex:0 0 auto;white-space:nowrap}\n@media (max-width:640px){.mw-cta2 a{display:flex!important;justify-content:center}}";
@@ -286,6 +286,39 @@ function fields(form) {
   }
   return out;
 }
+/* ---------- signals for the advertising and analytics tags the site carries (Meta pixel, Google tag, HubSpot) ----------
+   Added 15 December 2026 for re-targeting. No personal details are sent: only that a market was viewed, a consult was
+   clicked, a form was sent, a listing was opened. Each call is silent when its tag is not on the page. */
+var MK = { byron: 'Byron', nr: 'NorthernRivers', gc: 'GoldCoast', 'Byron Shire': 'Byron', 'Northern Rivers': 'NorthernRivers', 'Gold Coast': 'GoldCoast' };
+function signal(kind, d) {
+  d = d || {}; var m = MK[d.market] || '', ads = CFG.ads || {};
+  try {   // Meta holds this pixel in its restricted category, which drops extra details: the market goes in the event name
+    if (typeof window.fbq === 'function') {
+      if (kind === 'view') { window.fbq('trackCustom', 'PrestigeView'); if (m) window.fbq('trackCustom', 'PrestigeView' + m); }
+      else if (kind === 'consult') window.fbq('trackCustom', 'PrestigeConsultClick');
+      else if (kind === 'lead') { window.fbq('track', 'Lead'); window.fbq('trackCustom', d.form === 'risk' ? 'PrestigeRiskCheckRequest' : 'PrestigeCallbackRequest'); }
+      else if (kind === 'listing') window.fbq('trackCustom', 'PrestigeListingClick');
+      else if (kind === 'engaged') window.fbq('trackCustom', 'PrestigeEngaged');
+    }
+  } catch (e) {}
+  try {
+    if (typeof window.gtag === 'function') {
+      if (kind === 'lead') {
+        if (ads.googleLead) window.gtag('event', 'conversion', { send_to: ads.googleLead, value: 1.0, currency: 'AUD' });   // Google Ads: "Submit lead form"
+        window.gtag('event', 'generate_lead', { form_name: d.form || '', market: m });
+      } else {
+        var name = { view: 'prestige_view', consult: 'consult_click', listing: 'listing_click', engaged: 'prestige_engaged' }[kind];
+        if (name) window.gtag('event', name, { market: m });
+      }
+    }
+  } catch (e) {}
+}
+function pageView(k) {   // a market switch changes the address without loading a page, so the tags are told about the new one
+  try { var q = window._hsq = window._hsq || []; q.push(['setPath', location.pathname + location.search]); q.push(['trackPageView']); } catch (e) {}
+  try { if (typeof window.fbq === 'function') window.fbq('track', 'PageView'); } catch (e) {}
+  try { if (typeof window.gtag === 'function') window.gtag('event', 'page_view', { page_location: location.href, page_title: document.title }); } catch (e) {}
+  signal('view', { market: k });
+}
 function cookie(name) { var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
 function submit(form, btn, marketName) {
   if (form.getAttribute('data-mw-busy')) return;
@@ -304,9 +337,7 @@ function submit(form, btn, marketName) {
     say(form, btn, CFG.thanks[kind] || 'Thank you. Christian will be in touch shortly.', true);
     for (var k in L) if (L[k].tagName !== 'SELECT') L[k].value = '';
     if (f.consent) f.consent.checked = false;
-    try { if (window.fbq) window.fbq('track', 'Lead', { content_name: what }); } catch (e) {}
-    try { if (window.gtag) window.gtag('event', 'generate_lead', { form: what, market: marketName }); } catch (e) {}
-    try { if (window.dataLayer) window.dataLayer.push({ event: 'prestige_lead', form: what, market: marketName }); } catch (e) {}
+    signal('lead', { form: kind, market: marketName });
   };
   var fail = function () {
     form.removeAttribute('data-mw-busy');
@@ -367,6 +398,7 @@ function start() {
   comp._u = function () { if (!pending) { pending = true; (window.requestAnimationFrame || setTimeout)(render); } };
   var setRegion = comp.mwRegion.bind(comp);
   comp.mwRegion = function (k) {
+    var before = comp.state && comp.state.region;
     setRegion(k);
     try {   // each market has its own address: the address bar and the tab title follow the market shown
       var P = CFG.paths || {}, here = location.pathname.replace(/\/+$/, ''), known = false;
@@ -374,6 +406,7 @@ function start() {
       if (known && P[k] && P[k] !== here + location.search) history.replaceState(null, '', P[k]);
       if (CFG.titles && CFG.titles[k]) document.title = CFG.titles[k];
     } catch (e) {}
+    if (k !== before) pageView(k);
   };
   function fitMap() {   // the map is drawn to the width of its column, so it never needs a sideways scroll
     var mf = root.querySelector('.mw-mapfit'), w = mf ? Math.floor(mf.clientWidth) : 0;
@@ -400,7 +433,12 @@ function start() {
     if (a) { var id = a.getAttribute('href').slice(1); if (go(id, true)) { e.preventDefault(); try { history.replaceState(null, '', '#' + id); } catch (x) {} } return; }
     var out = t.closest('a[href]'), u = null;   // listings, sources and the booking page open in a new tab, so the visitor keeps this page
     try { if (out) u = new URL(out.getAttribute('href'), location.href); } catch (x) {}
-    if (u && /^https?:$/.test(u.protocol) && u.hostname !== location.hostname && !/(^|\.)baumannproperty\.com\.au$/.test(u.hostname)) { out.setAttribute('target', '_blank'); out.setAttribute('rel', 'noopener'); return; }
+    if (u && /^https?:$/.test(u.protocol) && u.hostname !== location.hostname && !/(^|\.)baumannproperty\.com\.au$/.test(u.hostname)) {
+      out.setAttribute('target', '_blank'); out.setAttribute('rel', 'noopener');
+      if (/(^|\.)calendly\.com$/.test(u.hostname)) signal('consult', { market: comp.state.region });
+      else if (/(^|\.)realestate\.com\.au$/.test(u.hostname)) signal('listing', { market: comp.state.region });
+      return;
+    }
     var b = t.closest('form[data-mw-form] button');
     if (b) { e.preventDefault(); submit(b.closest('form'), b, vals.r.name); }
   });
@@ -409,6 +447,13 @@ function start() {
   var fb = document.querySelectorAll('[data-mw-fallback]'); for (var i = 0; i < fb.length; i++) if (fb[i].parentNode) fb[i].parentNode.removeChild(fb[i]);   // the plain version in the page source gives way to the full page (one main heading at a time)
   if (location.hash.length > 1) setTimeout(function () { go(decodeURIComponent(location.hash.slice(1)), false); }, 60);
   window.BaumannMarketWatchReady = { asAt: CFG.asAt, market: comp.state.region };
+  signal('view', { market: comp.state.region });
+  var seen = false, t0 = Date.now();
+  function engaged() {   // half the page read and half a minute spent: a visitor worth showing an ad to
+    if (seen) return; var de = document.documentElement;
+    if (Date.now() - t0 >= 30000 && (window.pageYOffset + window.innerHeight) / Math.max(1, de.scrollHeight) >= 0.5) { seen = true; signal('engaged', { market: comp.state.region }); }
+  }
+  window.addEventListener('scroll', engaged, { passive: true }); setTimeout(engaged, 30500);
 }
 if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
