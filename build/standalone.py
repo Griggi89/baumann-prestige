@@ -117,14 +117,14 @@ for m in TAG.finditer(t):
         for k in ('src', 'href'):
             if k in attrs and attrs[k].startswith('/_blob/'): attrs[k] = 'img/' + BLOBS[attrs[k]]
         if tag == 'form':
-            forms += 1; attrs.setdefault('data-mw-form', ['brief', 'guide', 'risk'][forms - 1]); attrs['novalidate'] = ''   # polish.py names each form, so their order on the page is free
+            forms += 1; attrs.setdefault('data-mw-form', ['brief', 'risk', 'guide'][forms - 1]); attrs['novalidate'] = ''   # polish.py names each form, so their order on the page is free
         node = [tag, attrs, []]
     stack[-1][-1].append(node)
     if tag not in VOID: stack.append(node)
 add_text(t[pos:])
 assert len(stack) == 1, [x[0] for x in stack]
-assert forms == 3 and '/_blob/' not in json.dumps(root), forms
-assert sorted(re.findall(r'"data-mw-form": "(\w+)"', json.dumps(root))) == ['brief', 'guide', 'risk']
+assert forms == 2 and '/_blob/' not in json.dumps(root), forms   # the buying guide form went on 15 December (Chris: "delete this segment")
+assert sorted(re.findall(r'"data-mw-form": "(\w+)"', json.dumps(root))) == ['brief', 'risk']
 def trim(kids):   # no whitespace-only text at the very edges of the page
     while kids and isinstance(kids[0], str) and not kids[0].strip(): kids.pop(0)
     while kids and isinstance(kids[-1], str) and not kids[-1].strip(): kids.pop()

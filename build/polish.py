@@ -95,7 +95,7 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
     # ---- the bar under the hero goes (16:13 Chris, screenshot of the bar: "that might need to go")
     t = sub1(t, r'<div style="position: sticky; top: 0; z-index: 30;[^\n]*\n<div [^\n]*\n<p [^\n]*</p>\n<a href="#off-market-form"[^\n]*</a>\n<details class="mw-menu">[^\n]*</details>\n</div>\n</div>\n', '', 'no bar under the hero')
     t = rep(t, '<a href="#numbers">The numbers</a><a href="#moves">Latest moves</a><a href="#service">What we do</a><a href="#off-market">Private consult</a><a href="#areas">By area</a><a href="#guide">Buying guide</a><a href="#risk-check">Risk Check</a>',
-            '<a href="#numbers">The numbers</a><a href="#moves">Price cuts</a><a href="#areas">Where the stock sits</a><a href="#guide">Buying guide</a><a href="#risk-check">Risk Check</a><a href="#service">What we do</a><a href="#off-market">Private consult</a>', 1, 'menu in page order')
+            '<a href="#numbers">The numbers</a><a href="#moves">Price cuts</a><a href="#areas">Where the stock sits</a><a href="#guide">Before you offer</a><a href="#risk-check">Risk Check</a><a href="#service">What we do</a><a href="#off-market">Private consult</a>', 1, 'menu in page order')
 
     # ---- hero
     m = re.search(r'<p class="mw-ph" style="margin: 0; font-size: 14px; line-height: 1\.6; color: #9CA5AC">(Every residential listing advertised[^<]*)</p>\n', t); assert m, 'method note'
@@ -180,20 +180,20 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
     ar = S['areas']
     ar = one(ar, '>$5m and above</th>', '>$5m+</th>', 'table: "$5m+" column')
     ar = one(ar, 'flex: 0 1 44%; min-width: 0; text-align: right; color: #B5BCC1; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis', 'flex: 0 1 auto; max-width: 62%; text-align: right; color: #B5BCC1; font-size: 13px', 'suburb list: a price is never cut off')
-    ar = sub1(ar, r'(<p style="margin: 0; font-size: 13px; line-height: 1\.6; color: #B5BCC1">Homes advertised for sale at \$3 million and above on [^<]*</p>\n)', lambda mm: mm.group(1) + nxt('#guide', 'Get the buying guide') + '\n', 'where the stock sits: next step')
+    ar = sub1(ar, r'(<p style="margin: 0; font-size: 13px; line-height: 1\.6; color: #B5BCC1">Homes advertised for sale at \$3 million and above on [^<]*</p>\n)', lambda mm: mm.group(1) + nxt('#guide', 'Four numbers to know before you offer') + '\n', 'where the stock sits: next step')
     S['areas'] = ar
 
     # buying guide
     gd = S['guide']
-    gd = one(gd, '<form style="flex: 2 1 320px;', '<form data-mw-form="guide" style="flex: 2 1 320px;', 'guide form named')
-    gd = sub1(gd, r'(<sc-if value="\{\{ show\.gc \}\}" hint-placeholder-val="\{\{ false \}\}">\n<p [^\n]*Queensland Revenue Office[^\n]*</p>\n</sc-if>\n</div>\n)',
-              lambda mm: mm.group(1) + nxt('#risk-check', 'Check a home I like').replace('<a class="mw-next"', '<a class="mw-next" style="margin-bottom: -11px"') + '\n', 'buying guide: next step')
-    # 16:47 Chris, screenshot of this section: "right segment looks bit offf, please align" -> the heading runs across the top; under it the four numbers and the form start on the same line and end level
-    gd = one(gd, 'display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-start">\n<div style="flex: 5 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">\n',
-             'display: flex; flex-wrap: wrap; gap: 28px 72px; align-items: stretch">\n@HEAD@<div style="flex: 5 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">\n', 'buying guide: columns end level')
-    hd = re.search(r'<div style="display: flex; flex-direction: column; gap: 16px">\n(<p [^\n]*>Buying guide \|\| \{\{ r\.name \}\}</p>\n<h2 [^\n]*</h2>\n<p [^\n]*</p>\n</div>\n)', gd); assert hd, 'guide heading'
-    gd = (gd[:hd.start()] + gd[hd.end():]).replace('@HEAD@', '<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 16px">\n' + hd.group(1)); log.append('  1  buying guide: heading across the top')
-    gd = one(gd, 'border-radius: 8px; padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 20px">\n<h3 ', 'border-radius: 8px; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px">\n<h3 ', 'buying guide: form a little tighter')
+    # 17:53 Chris, screenshot of the "Request the full guide" form: "delete this segment" -> the form is gone. With nothing to request, the section is the four numbers themselves:
+    # heading from its own intro line, the rows in two columns on a wide screen, then the next step. (16:47 he had asked for that form to be aligned; that is moot now.)
+    gd = sub1(gd, r'<form style="flex: 2 1 320px;.*?</form>\n', '', 'before you offer: no guide form', re.S)
+    gd = one(gd, '>Buying guide || {{ r.name }}</p>', '>Before you offer || {{ r.name }}</p>', 'before you offer: label')
+    gd = sub1(gd, r'(<h2 [^>]*>)Get our \{\{ r\.head \}\} luxury property buying guide\.</h2>\n<p [^\n]*>Four numbers to know before you make an offer \{\{ r\.inPlace \}\}\. The guide has the rest\.</p>\n',
+              lambda mm: mm.group(1) + 'Four numbers to know before you make an offer {{ r.inPlace }}.</h2>\n', 'before you offer: heading')
+    gd, n = re.subn(r'(<sc-if value="\{\{ show\.(?:byron|nr|gc) \}\}" hint-placeholder-val="\{\{ (?:true|false) \}\}">\n)<div style="border-bottom: 1px solid rgba\(255,255,255,0\.1\)">', r'\1<div class="mw-rows4" style="border-bottom: 1px solid rgba(255,255,255,0.1)">', gd)
+    log.append('%3d  before you offer: rows in two columns' % n); assert n == 3, n
+    gd = sub1(gd, r'(<sc-if value="\{\{ show\.gc \}\}" hint-placeholder-val="\{\{ false \}\}">\n<p [^\n]*Queensland Revenue Office[^\n]*</p>\n</sc-if>\n</div>\n)', lambda mm: mm.group(1) + nxt('#risk-check', 'Check a home I like') + '\n', 'before you offer: next step')
     S['guide'] = gd
 
     # Risk Check: one voice, who can ask, what is free (16:17 Chris: "anyone sending" || "there's nothing free" || "apart from the consult")
@@ -238,7 +238,7 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
     n0 = t.count('placeholder="')
     t = t.replace('<input type="text" autocomplete="given-name" style=', '<input type="text" autocomplete="given-name" placeholder="Your first name" style=')
     t = t.replace('<input type="email" autocomplete="email" style=', '<input type="email" autocomplete="email" placeholder="you@example.com" style=')
-    log.append('%3d  placeholders added' % (t.count('placeholder="') - n0)); assert t.count('placeholder="') - n0 == 5, t.count('placeholder="') - n0
+    log.append('%3d  placeholders added' % (t.count('placeholder="') - n0)); assert t.count('placeholder="') - n0 == 3, t.count('placeholder="') - n0
 
     # ---- small print: 12px or more, lighter grey (labels in capitals keep their colour)
     t, n11 = re.subn(r'font-size: 11px', 'font-size: 12px', t)
@@ -254,6 +254,8 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
            '@media (max-width:980px){.mw-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}\n'
            '.mw-next{display:inline-block;padding:11px 0;align-self:flex-start;font-size:16px;font-weight:500;line-height:1.4;color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.4);text-underline-offset:6px}\n'
            '.mw-next:hover{color:#FFFFFF;text-decoration-color:#FFFFFF}\n'
+           '.mw-rows4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px}\n'
+           '@media (max-width:860px){.mw-rows4{grid-template-columns:minmax(0,1fr)}}\n'
            'input::placeholder{color:#8A949C;opacity:1}')
     import phone   # the phone layout review, on the finished template
     t, logic, css2 = phone.apply(t, logic, DATA, GEO, log)
