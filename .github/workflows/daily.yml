@@ -1,0 +1,66 @@
+name: Market Watch daily build
+
+# Rebuilds docs/market-watch.js from the luxury monitor's published "Website feed" tab, then publishes the docs folder
+# to GitHub Pages, which is where www.baumannproperty.com.au/prestige loads the page from.
+# Times are UTC: 20:17, 22:17 and 02:17 are 7:17am, 9:17am and 1:17pm in Sydney during daylight saving (one hour earlier in winter).
+# A push that changes docs/ (a wording, photo or design change) is published straight away, without a rebuild.
+on:
+  schedule:
+    - cron: '17 20 * * *'
+    - cron: '17 22 * * *'
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: market-watch
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        if: github.event_name != 'push'
+        with:
+          python-version: '3.13'
+      - name: Install the map library
+        if: github.event_name != 'push'
+        run: pip install shapely==2.2.0
+      - name: Build the page from the sheet feed
+        if: github.event_name != 'push'
+        env:
+          FEED_URL: ${{ secrets.FEED_URL }}
+        run: |
+          if [ -z "$FEED_URL" ]; then echo "FEED_URL is not set: nothing rebuilt."; exit 0; fi
+          python3 build/daily.py "$FEED_URL"
+      - name: Save new figures to the repository
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "baumann-prestige-build"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/market-watch.js docs/build.json
+          if git diff --cached --quiet; then
+            echo "No change since the last build."
+          else
+            git commit -m "Daily figures: $(python3 -c "import json; print(json.load(open('docs/build.json'))['asAtText'])")"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
