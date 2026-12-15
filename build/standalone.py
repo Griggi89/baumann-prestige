@@ -78,6 +78,12 @@ t = after_link(t, ">Let's Chat <span", 'header')
 t = after_link(t, '<div style="position: sticky; top: 0; z-index: 30;', 'sticky bar')
 assert t.count('class="mw-menu"') == 2
 
+# ---------------------------------------------------------------- the page review of 15 December (polish.py)
+import polish
+t, logic, EXTRA_CSS = polish.apply(t, logic, DATA, GEO, CFG, rep, resub, log)
+
+open(os.path.join(os.path.dirname(os.path.abspath(SRC)), 'live_template.html'), 'w', encoding='utf-8').write(t)   # the edited template, kept beside the canvas file for reading
+
 # ---------------------------------------------------------------- template -> tree
 VOID = {'img', 'input', 'br', 'hr', 'link', 'meta', 'source', 'wbr'}
 TAG = re.compile(r'<(/?)([a-zA-Z][\w:-]*)((?:\s+[^\s=<>"/]+(?:="[^"]*")?)*)\s*>')
@@ -111,13 +117,14 @@ for m in TAG.finditer(t):
         for k in ('src', 'href'):
             if k in attrs and attrs[k].startswith('/_blob/'): attrs[k] = 'img/' + BLOBS[attrs[k]]
         if tag == 'form':
-            forms += 1; attrs['data-mw-form'] = ['brief', 'guide', 'risk'][forms - 1]; attrs['novalidate'] = ''
+            forms += 1; attrs.setdefault('data-mw-form', ['brief', 'guide', 'risk'][forms - 1]); attrs['novalidate'] = ''   # polish.py names each form, so their order on the page is free
         node = [tag, attrs, []]
     stack[-1][-1].append(node)
     if tag not in VOID: stack.append(node)
 add_text(t[pos:])
 assert len(stack) == 1, [x[0] for x in stack]
 assert forms == 3 and '/_blob/' not in json.dumps(root), forms
+assert sorted(re.findall(r'"data-mw-form": "(\w+)"', json.dumps(root))) == ['brief', 'guide', 'risk']
 def trim(kids):   # no whitespace-only text at the very edges of the page
     while kids and isinstance(kids[0], str) and not kids[0].strip(): kids.pop(0)
     while kids and isinstance(kids[-1], str) and not kids[-1].strip(): kids.pop()
@@ -132,7 +139,7 @@ css = (':host{all:initial;display:block}\n' + css + '\n@media (max-width:640px){
        '.mw-menu summary:hover,.mw-menu[open] summary{background:rgba(255,255,255,0.08)}\n'
        '.mw-menu-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:220px;box-sizing:border-box;padding:8px;background:#152A3A;border:1px solid rgba(255,255,255,0.14);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,0.35);display:flex;flex-direction:column}\n'
        '.mw-menu-panel a{display:block;padding:10px 14px;border-radius:4px;font-size:15px;line-height:1.4;color:#FFFFFF;text-decoration:none;white-space:nowrap}\n'
-       '.mw-menu-panel a:hover{background:rgba(255,255,255,0.07);color:#FFFFFF}')
+       '.mw-menu-panel a:hover{background:rgba(255,255,255,0.07);color:#FFFFFF}\n' + EXTRA_CSS)
 
 # ---------------------------------------------------------------- write the script
 def js(v): return json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029').replace('</', '<\\/')

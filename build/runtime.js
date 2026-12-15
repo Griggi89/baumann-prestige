@@ -141,7 +141,7 @@ function fields(form) {
     var c = labels[i].querySelector('input,select,textarea'); if (!c) continue;
     if (c.type === 'checkbox') { out.consent = c; continue; }
     var t = labels[i].firstChild && labels[i].firstChild.nodeType === 3 ? labels[i].firstChild.data : labels[i].textContent;
-    out.byLabel[t.trim()] = c;
+    out.byLabel[t.trim().replace(/\s*\(optional\)$/i, '')] = c;   // "Phone (optional)" is still the phone field
   }
   return out;
 }
