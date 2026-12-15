@@ -123,13 +123,13 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
     wc = re.search(r'<div style="border-top: 1px solid rgba\(255,255,255,0\.2\); padding-top: 18px; display: flex; flex-direction: column; gap: 6px">(<p [^>]*>With Christian on your side</p><p [^\n]*Some homes never show up in these numbers[^\n]*</p>)</div>', mv); assert wc, 'with Christian'
     foot = re.search(r'<p style="margin: 0; max-width: 980px; font-size: 15px; line-height: 1\.6; color: #B5BCC1">(Where a guide is a range[^<]*)</p>', S['numbers']); assert foot, 'numbers small print'
     counted = re.search(r'<p style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1\.6; color: #9CA5AC">(Counted from the agents\' own listings[^<]*)</p>', S['numbers']); assert counted, 'numbers date line'
-    def card(big, title, body):
-        return ('<div style="background: #152A3A; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; %s; font-size: 40px; line-height: 1">%s</p>'
-                '<p style="margin: 0; %s; font-size: 20px; line-height: 1.25">%s</p><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B5BCC1">%s</p></div>') % (DISPLAY, big, DISPLAY, title, body)
+    def card(big, title, body, keep=False):   # the classes let phone.py turn the cards into compact tiles on a phone
+        return ('<div class="mw-tile" style="background: #152A3A; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><p class="mw-tile-n" style="margin: 0; %s; font-size: 40px; line-height: 1">%s</p>'
+                '<p class="mw-tile-t" style="margin: 0; %s; font-size: 20px; line-height: 1.25">%s</p><p class="mw-tile-b%s" style="margin: 0; font-size: 15px; line-height: 1.6; color: #B5BCC1">%s</p></div>') % (DISPLAY, big, DISPLAY, title, ' mw-keep' if keep else '', body)
     cards = [card('{{ r.t3big }}', '{{ r.t3t }}', '{{ r.t3b }}'),
              card('{{ r.median }}', 'Median asking price.', '{{ r.medianFull }} across the {{ r.priced }} homes with a price or guide.'),
              card('{{ r.t6big }}', '{{ r.t6t }}', '{{ r.t6b }}'),
-             card('{{ r.max }}', 'Highest asking price.', '<a href="{{ r.maxUrl }}" style="display: inline-block; padding: 6px 0; %s">{{ r.maxAddr }}</a>' % ULINE),
+             card('{{ r.max }}', 'Highest asking price.', '<a href="{{ r.maxUrl }}" style="display: inline-block; padding: 11px 0; margin: -6px 0; %s">{{ r.maxAddr }}</a>' % ULINE, keep=True),
              card('{{ r.c4big }}', '{{ r.t4t }}', '{{ r.c4b }}'),
              card('{{ r.t5big }}', '{{ r.t5t }}', '{{ r.t5b }}')]
     S['numbers'] = '\n'.join([
@@ -139,7 +139,7 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
         '<p style="%s">The market in numbers || {{ r.name }}</p>' % LABEL,
         '<h2 style="margin: 0; %s; font-size: clamp(28px, 3.1vw, 44px); line-height: 1.1">Trends in the {{ r.head }} Luxury Market</h2>' % DISPLAY,
         '</div>',
-        '<p style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1.6; color: #B5BCC1">%s</p>' % counted.group(1),
+        '<p class="mw-ph" style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1.6; color: #B5BCC1">%s</p>' % counted.group(1),
         '</div>',
         '<div class="mw-grid3">', '\n'.join(cards), '</div>',
         '<div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; display: flex; align-items: center; gap: 16px">'
@@ -160,11 +160,11 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
     # proof, between the data sections: a real purchase and the Google rating
     S['proof'] = '\n'.join([
         '<section id="proof" style="background: #152A3A; border-top: 1px solid rgba(255,255,255,0.1)">',
-        '<div style="max-width: 1320px; margin: 0 auto; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 72px">',
+        '<div class="mw-x mw-proof" style="max-width: 1320px; margin: 0 auto; padding: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 72px">',
         '<div style="flex: 3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px">',
         '<p style="%s">Recent purchase || Byron hinterland</p>' % LABEL,
         '<p style="margin: 0; %s; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2">Bought for a client in November 2026: a five-acre estate in Coopers Shoot.</p>' % DISPLAY,
-        '<p style="margin: 0; font-size: 15px; line-height: 1.6"><a href="%s" style="display: inline-block; padding: 6px 0; %s">See the sold listing on realestate.com.au</a></p>' % (SOLD, ULINE),
+        '<p style="margin: 0; font-size: 15px; line-height: 1.6"><a href="%s" style="display: inline-block; padding: 11px 0; %s">See the sold listing on realestate.com.au</a></p>' % (SOLD, ULINE),
         '</div>',
         '<a href="%s" style="flex: 2 1 300px; min-width: 0; text-decoration: none; display: flex; flex-direction: column; gap: 8px">%s<span style="%s; font-size: 20px; line-height: 1.25; color: #FFFFFF">5.0 from 120+ Google reviews</span>'
         '<span style="font-size: 14px; line-height: 1.5; color: #B5BCC1; %s">Read the reviews of Baumann Property</span></a>' % (REVIEWS, stars(118), DISPLAY, ULINE.replace('0.4', '0.3')),
@@ -248,8 +248,9 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
 
     css = ('.mw-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}\n'
            '@media (max-width:980px){.mw-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}\n'
-           '@media (max-width:620px){.mw-grid3{grid-template-columns:minmax(0,1fr)}}\n'
            '.mw-next{display:inline-block;padding:11px 0;align-self:flex-start;font-size:16px;font-weight:500;line-height:1.4;color:#FFFFFF;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.4);text-underline-offset:6px}\n'
            '.mw-next:hover{color:#FFFFFF;text-decoration-color:#FFFFFF}\n'
            'input::placeholder{color:#8A949C;opacity:1}')
-    return t, logic, css
+    import phone   # the phone layout review, on the finished template
+    t, logic, css2 = phone.apply(t, logic, DATA, GEO, log)
+    return t, logic, css + '\n' + css2

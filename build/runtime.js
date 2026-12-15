@@ -205,7 +205,14 @@ function start() {
     var sel = root.querySelector('#off-market-form select');
     if (sel && !sel._mwTouched) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === vals.r.name) sel.selectedIndex = i;
   }
-  function render() { pending = false; vals = scope.v = comp.renderVals(); block.run(); sync(); }
+  var shown = null;
+  function showTab() {   // narrow screens: the market tabs are one row that scrolls sideways, and the chosen market's tab is brought into view
+    var tabs = root.querySelector('.mw-tabs'), on = tabs && tabs.querySelector('button[aria-pressed="true"]');
+    if (!on || tabs.scrollWidth <= tabs.clientWidth + 2) return;
+    var a = on.getBoundingClientRect(), b = tabs.getBoundingClientRect();
+    if (a.right > b.right - 16) tabs.scrollLeft += a.right - b.right + 20; else if (a.left < b.left + 16) tabs.scrollLeft -= b.left - a.left + 20;
+  }
+  function render() { pending = false; vals = scope.v = comp.renderVals(); block.run(); sync(); if (vals.region !== shown) { shown = vals.region; showTab(); } }
   comp._u = function () { if (!pending) { pending = true; (window.requestAnimationFrame || setTimeout)(render); } };
   var setRegion = comp.mwRegion.bind(comp);
   comp.mwRegion = function (k) {
@@ -217,12 +224,14 @@ function start() {
       if (CFG.titles && CFG.titles[k]) document.title = CFG.titles[k];
     } catch (e) {}
   };
-  render();
-  function mapStart() {   // narrow screens: the map is wider than its box and scrolls sideways; it opens at the coast side, where the homes are
-    var ms = root.querySelector('.mw-mapscroll');
-    if (ms && !ms._mwSet && ms.scrollWidth > ms.clientWidth + 2) { ms.scrollLeft = ms.scrollWidth; ms._mwSet = true; }
+  function fitMap() {   // the map is drawn to the width of its column, so it never needs a sideways scroll
+    var mf = root.querySelector('.mw-mapfit'), w = mf ? Math.floor(mf.clientWidth) : 0;
+    if (!w || w === comp._mwBox) return false;
+    comp._mwBox = w; return true;
   }
-  mapStart(); window.addEventListener('resize', mapStart);
+  fitMap(); render();
+  if (fitMap()) comp._u();
+  window.addEventListener('resize', function () { if (fitMap()) comp._u(); });
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go(id, smooth) { var t = id && root.getElementById(id); if (t) t.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'auto', block: 'start' }); return !!t; }
   function closeMenus(t) {   // the page menu shuts after a choice, on a click elsewhere and on Escape
