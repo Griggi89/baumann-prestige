@@ -296,7 +296,7 @@ function signal(kind, d) {
     if (typeof window.fbq === 'function') {
       if (kind === 'view') { window.fbq('trackCustom', 'PrestigeView'); if (m) window.fbq('trackCustom', 'PrestigeView' + m); }
       else if (kind === 'consult') window.fbq('trackCustom', 'PrestigeConsultClick');
-      else if (kind === 'lead') { window.fbq('track', 'Lead'); window.fbq('trackCustom', d.form === 'risk' ? 'PrestigeRiskCheckRequest' : 'PrestigeCallbackRequest'); }
+      else if (kind === 'lead') { window.fbq('track', 'Lead'); window.fbq('trackCustom', { risk: 'PrestigeRiskCheckRequest', consult: 'PrestigeConsultBooked' }[d.form] || 'PrestigeCallbackRequest'); }
       else if (kind === 'listing') window.fbq('trackCustom', 'PrestigeListingClick');
       else if (kind === 'engaged') window.fbq('trackCustom', 'PrestigeEngaged');
     }
@@ -422,6 +422,32 @@ function start() {
     var open = root.querySelectorAll('details.mw-menu[open]');
     for (var i = 0; i < open.length; i++) if (!t || !open[i].contains(t) || (t.closest && t.closest('.mw-menu-panel a'))) open[i].removeAttribute('open');
   }
+  /* Bookings (16 December 2026, Chris's brief). The site already loads Calendly's popup script. A consult link opens that
+     popup over the page instead of leaving it, and Calendly's frame then tells the page when a booking is finished. That is
+     counted as a lead through signal('lead'), once per booking, however often the message arrives. The link keeps its
+     address: with no Calendly script, or on a ctrl, cmd, shift or middle click, it opens Calendly's own page as before. */
+  function book(e, url) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return false;
+    try {
+      var C = window.Calendly;
+      if (!C || typeof C.initPopupWidget !== 'function') return false;
+      C.initPopupWidget({ url: url });
+      e.preventDefault();
+      return true;
+    } catch (x) { return false; }
+  }
+  var booked = window.__mwBooked = window.__mwBooked || { keys: {}, last: 0, on: false };   // shared, should the script ever run twice
+  if (!booked.on) {
+    booked.on = true;
+    window.addEventListener('message', function (e) {
+      if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+      var p = e.data.payload || {}, key = (p.invitee && p.invitee.uri) || (p.event && p.event.uri) || '', now = Date.now();
+      if (now - booked.last < 5000 || (key ? booked.keys[key] : now - booked.last < 60000)) return;   // the same booking, told again
+      if (key) booked.keys[key] = 1;
+      booked.last = now;
+      signal('lead', { form: 'consult', market: comp.state.region });
+    });
+  }
   document.addEventListener('click', function (e) { if (!host.contains(e.target)) closeMenus(null); });
   root.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(null); });
   root.addEventListener('click', function (e) {
@@ -431,12 +457,14 @@ function start() {
     if (mkt) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); comp.mwRegion(mkt.getAttribute('data-mw-market')); return; }
     var a = t.closest('a[href^="#"]');
     if (a) { var id = a.getAttribute('href').slice(1); if (go(id, true)) { e.preventDefault(); try { history.replaceState(null, '', '#' + id); } catch (x) {} } return; }
-    var out = t.closest('a[href]'), u = null;   // listings, sources and the booking page open in a new tab, so the visitor keeps this page
+    var out = t.closest('a[href]'), u = null;   // listings and sources open in a new tab, so the visitor keeps this page
     try { if (out) u = new URL(out.getAttribute('href'), location.href); } catch (x) {}
     if (u && /^https?:$/.test(u.protocol) && u.hostname !== location.hostname && !/(^|\.)baumannproperty\.com\.au$/.test(u.hostname)) {
-      out.setAttribute('target', '_blank'); out.setAttribute('rel', 'noopener');
-      if (/(^|\.)calendly\.com$/.test(u.hostname)) signal('consult', { market: comp.state.region });
-      else if (/(^|\.)realestate\.com\.au$/.test(u.hostname)) signal('listing', { market: comp.state.region });
+      if (/(^|\.)calendly\.com$/.test(u.hostname)) {
+        signal('consult', { market: comp.state.region });   // the click is a signal only; the lead is counted when the booking is finished (below)
+        if (book(e, u.href)) return;   // Calendly's popup opened over this page
+      } else if (/(^|\.)realestate\.com\.au$/.test(u.hostname)) signal('listing', { market: comp.state.region });
+      out.setAttribute('target', '_blank'); out.setAttribute('rel', 'noopener');   // also the booking page when Calendly's script has not loaded
       return;
     }
     var b = t.closest('form[data-mw-form] button');
