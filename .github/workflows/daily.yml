@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -62,5 +62,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
+      # Publishing. Now and then GitHub cannot find the upload a moment after it was made ("No artifacts named github-pages
+      # were found"): 15 and 16 December 2026. The build itself was fine both times. So: one try, and if that fails, wait and
+      # try once more before the run is reported as failed.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before the second try at publishing
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: deployment_retry
+        name: Second try at publishing
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
