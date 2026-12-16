@@ -87,7 +87,7 @@ def north(place, places, titlecase):
 COPY = {
     'byron': dict(north('Byron Bay', 'Byron Bay', True),
                   title='Byron Bay Buyers Agent || Baumann Prestige',
-                  description='Independent buyers agent for luxury homes in Byron Bay and the Northern Rivers. Fair value and risk checked before you buy. Request a private consult.'),
+                  description='Independent buyers agent for luxury homes: Byron Bay, Northern Rivers, Gold Coast. Fair value and risk checked before you buy. Request a private consult.'),
     'nr': dict(north('Northern Rivers', 'the Northern Rivers', True),
                title='Northern Rivers Buyers Agent || Baumann Prestige',
                description='Independent buyers agent for luxury homes in the Northern Rivers and Byron Bay. Fair value and risk checked before you buy. Request a private consult.'),
@@ -415,5 +415,8 @@ if __name__ == '__main__':   # python3 build/seo.py <out dir>: writes the page-s
         s = static(k)
         open(os.path.join(out, name + '.head.html'), 'w', encoding='utf-8').write(s['head'] + '\n')
         open(os.path.join(out, name + '.body.html'), 'w', encoding='utf-8').write(s['body'] + '\n')
-        open(os.path.join(out, name + '.settings.json'), 'w', encoding='utf-8').write(json.dumps({'title': s['title'], 'description': s['description'], 'canonical': s['canonical']}, ensure_ascii=False, indent=1) + '\n')
+        # 16 Dec 11:58 Chris (the WhatsApp preview of /prestige): "also add Gold Coast to it". The title a shared link shows (Open Graph) names both
+        # markets on the main Prestige page; the search title stays on Byron Bay, as his search brief ranks it first, and the Gold Coast has its own page.
+        share = {'prestige': 'Byron Bay and Gold Coast Buyers Agent || Baumann Prestige'}.get(name, s['title'])
+        open(os.path.join(out, name + '.settings.json'), 'w', encoding='utf-8').write(json.dumps({'title': s['title'], 'shareTitle': share, 'description': s['description'], 'canonical': s['canonical']}, ensure_ascii=False, indent=1) + '\n')
         print(name, '| title', len(s['title']), 'chars | description', len(s['description']), 'chars | head', len(s['head']), '| body', len(s['body']))
