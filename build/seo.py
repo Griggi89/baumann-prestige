@@ -87,10 +87,10 @@ def north(place, places, titlecase):
 COPY = {
     'byron': dict(north('Byron Bay', 'Byron Bay', True),
                   title='Byron Bay Buyers Agent || Baumann Prestige',
-                  description='Independent buyers agent for luxury homes: Byron Bay, Northern Rivers, Gold Coast. Let us find and negotiate your dream home. Request a private consult.'),
+                  description='Independent buyers agent for luxury homes in Byron Bay and the Northern Rivers. We act only for the buyer. Request a private consult.'),
     'nr': dict(north('Northern Rivers', 'the Northern Rivers', True),
                title='Northern Rivers Buyers Agent || Baumann Prestige',
-               description='Independent buyers agent for luxury homes in the Northern Rivers and Byron Bay. Let us find and negotiate your dream home. Request a private consult.'),
+               description='Independent buyers agent for luxury homes in the Northern Rivers and Byron Bay. We act only for the buyer. Request a private consult.'),
     'gc': {
         'kw': 'Gold Coast',
         'title': 'Gold Coast Buyers Agent || Baumann Prestige',
