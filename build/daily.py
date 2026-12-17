@@ -33,6 +33,10 @@ full = [COLS]
 for r in rows[1:]:
     rec = [(r[ix[c]].strip() if c in ix and ix[c] < len(r) else '') for c in COLS]
     if rec[0] and rec[COLS.index('Region')] in MARKETS: full.append(rec)
+sys.path.insert(0, HERE); import dedupe        # one home, one count: merge adverts of the same home (see dedupe.py)
+kept, merged, report, projects = dedupe.rows(COLS, full[1:]); full = [COLS] + kept
+print('duplicates merged', merged, '| project pages left out', projects)
+for reg, addr, url, others in report: print('  same home:', reg, '||', addr, '||', url, '+', ' '.join(others))
 R, S, LS = COLS.index('Region'), COLS.index('Status'), COLS.index('Last seen')
 live = {m: sum(1 for r in full[1:] if r[R] == m and r[S] == 'For sale') for m in MARKETS}
 for m, least in MARKETS.items():
