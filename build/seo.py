@@ -51,7 +51,7 @@ def north(place, places, titlecase):
         'kw': place,
         'h1': 'Independent Buyers Agent for %s Prestige Homes' % place,
         'chip': 'Market Watch || the %s luxury market, tracked move by move' % ('Byron' if place == 'Byron Bay' else place),
-        'sub': 'Baumann Prestige is the independent buyers agent %s buyers turn to for luxury homes above $3 million. Your buyers advocate, Byron Bay based, from first search to settlement.' % place,
+        'sub': 'Baumann Prestige is the independent buyers agent %s buyers turn to for luxury homes. Your buyers advocate, Byron Bay based, from first search to settlement.' % place,
         'ticks': [("Your %s buyer's agent" % place, ', acting only for you, never for the seller.')] + TICKS,
         'pIntro': 'Luxury homes in %s are hard to value: many show no price and comparable sales are few. As a luxury buyers agent for %s, we test the price and the property before you commit, and we act only for you.' % (places, place),
         'pCards': [
