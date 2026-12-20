@@ -186,6 +186,7 @@ function submit(form, btn, marketName) {
   if (L['First name'] && !first) { say(form, btn, 'Please add your first name.'); L['First name'].focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say(form, btn, 'Please add a valid email address.'); L['Email'].focus(); return; }
   if (L['Listing link'] && !/^https?:\/\/\S+\.\S+/i.test(link)) { say(form, btn, 'Please paste the link to the listing.'); L['Listing link'].focus(); return; }
+  if (kind === 'risk' && L['Phone'] && phone.replace(/\D/g, '').length < 8) { say(form, btn, 'Please add your phone number so Christian can call you.'); L['Phone'].focus(); return; }
   if (f.consent && !f.consent.checked) { say(form, btn, 'Please tick the box so we may contact you.'); f.consent.focus(); return; }
   var what = { brief: 'Private consult request', guide: 'Buying guide request', risk: 'Risk Check request' }[kind] || 'Enquiry';
   var lines = ['Baumann Prestige Market Watch: ' + what, 'Market on the page: ' + marketName];

@@ -205,6 +205,9 @@ def apply(t, logic, DATA, GEO, CFG, rep, resub, log):
               'It goes to you alone, and nothing from it is ever published.</p>\n'
               "<p style=\"margin: 0; color: #B5BCC1\">As a client of our buyer's service you also get insurance, building and pest inspections, and the negotiation itself.</p>", 'Risk Check: who can ask, what is free')
     rc = one(rc, '<form style="flex: 1 1 420px;', '<form data-mw-form="risk" style="flex: 1 1 420px;', 'Risk Check form named')
+    rc = sub1(rc, r'(<label (style="[^"]*")>Email<input type="email" autocomplete="email" (style="[^"]*")></label>)',
+              lambda mm: mm.group(1) + '\n<label %s>Phone<input type="tel" autocomplete="tel" placeholder="04xx xxx xxx" %s></label>' % (mm.group(2), mm.group(3)),
+              'Risk Check form: phone, so Christian can call')
     S['risk-check'] = rc
 
     # private consult: tighter, with one real review; the form without the tick box
